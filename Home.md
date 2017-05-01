@@ -1,1 +1,1 @@
-Welcome to the find+ wiki!
+Welcome to the **{find+}** wiki! Here you will find a complete specification of the extension, including the user interface, release history, and internal API. If you have a question, it can be answered here.
