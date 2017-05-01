@@ -1,10 +1,10 @@
 ## Release Version 0.1.0-pre-alpha
 ##### Release Date:
 ##### Bug Fixes:
-- Issue#: Issue Title
-- Issue#: Issue Title
-- Issue#: Issue Title
+- PR#: PR Title, Issue: Issue#
+- PR#: PR Title, Issue: Issue#
+- PR#: PR Title, Issue: Issue#
 ##### New Features:
-- Issue#: Issue Title
-- Issue#: Issue Title
-- Issue#: Issue Title
+- PR#: PR Title, Issue: Issue#
+- PR#: PR Title, Issue: Issue#
+- PR#: PR Title, Issue: Issue#
