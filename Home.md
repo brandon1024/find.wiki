@@ -5,6 +5,8 @@ Welcome to the **{find+}** wiki! Here you will find a complete specification of 
 ## What is {find+}?
 **{find+}** is a browser extension for Google Chrome with the goal of effectively replacing the _find-in-page_ [`CTRL-F`] functionality. The main purpose of the extension is to allow users the ability to search a web page using [regular expressions](https://en.wikipedia.org/wiki/Regular_expression).
 
+We designed the extension to look, feel, and behave much like the _find-in-page_ tool built into Chrome. 
+
 ## What can it do?
 Let's assume you're a software developer working for NASA. The codebase you are working on is massive and has thousands of unit tests. You make some changes, write some tests, and push to the remote repository. After 30 minutes, you discover that some of the tests failed in the continuous integration build. Hmm. It must have broken somewhere in the `Synchrotron` component, but you aren't sure, so you write a regular expression to find in the build history where the tests broke:
 ```
