@@ -1,15 +1,20 @@
 <img src="https://github.com/brandon1024/find/blob/develop/resources/icon.png" align="right" width="128" />
 
-Welcome to the **{find+}** wiki! Here you will find a complete specification of the extension, including the user interface, release history, and internal API. If you have a question, it can be answered here. Just click a page to begin your journey!
+Welcome to the **{find+}** wiki! Here you will find a complete specification of the extension, including the user interface components, release history, and internal API. If you have a question, it can be answered here. Just click a page to begin your journey!
 
 ## What is {find+}?
 **{find+}** is a browser extension for Google Chrome with the goal of effectively replacing the _find-in-page_ [`CTRL-F`] functionality. The main purpose of the extension is to allow users the ability to search a web page using [regular expressions](https://en.wikipedia.org/wiki/Regular_expression).
 
 ## What can it do?
-Let's assume you're a software developer working for NASA. The codebase you are working on is massive and has thousands of unit tests. You make some changes, write some tests, and push to the remote repository. After 30 minutes, you discover that some of the tests failed
+Let's assume you're a software developer working for NASA. The codebase you are working on is massive and has thousands of unit tests. You make some changes, write some tests, and push to the remote repository. After 30 minutes, you discover that some of the tests failed in the continuous integration build. Hmm. It must have broken somewhere in the `Synchrotron` component, but you aren't sure, so you write a regular expression to find where the tests broke:
+```
+((FAIL)|(ERROR)).*[Ss]ynchrotron.*#test:
+```
+With this, you are able to seek through each synchrotron test that either failed or errored. Neat!
 
 ## How does it work?
 
+## Why?
 
 ## Who are we?
 
