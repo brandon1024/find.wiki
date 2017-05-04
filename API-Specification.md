@@ -7,7 +7,7 @@
 - [Rules](https://github.com/brandon1024/find/wiki/API-Specification#rules)
 
 ## Scripts
-`popupjs` <--> `backend.js` <--> `content.js` --> `highlighter.js`
+`popup.js` <--> `backend.js` <--> `content.js` --> `highlighter.js`
 
 **popup.js**: This is essentially the `controller` of our extension. It acts as the single body that deals with handling button click events, input change events, displaying the index in the popup, etc. No business logic should exist here.
 
