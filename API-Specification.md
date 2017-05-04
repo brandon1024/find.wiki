@@ -178,3 +178,5 @@ will appear as
 There is, however, an exception to this rule, and this is with the `<pre>` element. The `pre` element is used for preformatted text. Text appearing in a pre element, or any element with the style `whitespace: pre` will appear exactly as written in the web page.
 
 Another important rule involves text nodes that are sibling to closing block element tags. All leading whitespace characters in such a text node will be collapsed and removed. As an example, `...</span>   text! ...` will render as `... text!`, but  `...</div>   text! ...` will render as `text!` on a new line.
+
+Similarly, trailing whitespaces in text nodes that are boundary with a closing tag will be collapsed and removed. So, `...text!   </div>` will render as `...text!` with no trailing whitespaces.
