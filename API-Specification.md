@@ -8,9 +8,174 @@
 ## Preface
 
 ## Scripts
+`popupjs` <--> `backend.js` <--> `content.js` --> `highlighter.js`
+
+**popup.js**: This is essentially the `controller` of our extension. It acts as the single body that deals with handling button click events, input change events, displaying the index in the popup, etc. No business logic should exist here.
+
+**backend.js**: This is the background script of our extension. It handles all the communication between the `popup.js` and `content.js`. This is where business logic will exist. 
+
+**content.js**: This is the content script that runs in the context of the web page (and not the extension). This will used to access the page elements.
 
 ## Actions
+##### An _action_ is some event--a type of interaction with the user. There will be four main actions:
+**Init**: when the first regex pattern is sent to the background script, the webpage is parsed into a document model (see below). This document model persists as long as the webpage.
+- Message JSON: `{action: "init"}`
+
+**Update**: when the regex search field sees a keypress event, the update action is invoked. The update action will remove all previous highlights from the page, parses the DOM for matching text, and highlights all occurrences of the specified regex. The first occurrence is highlighted in a darker color, and is selected in the page.
+- Message JSON: `{action: 'update', regex: getSearchFieldText()}`
+
+**Index Update**: when an update action occurs, an index_update is sent back to the popup with the current occurrence index and the total number of occurrences in the page.
+- Message JSON: `{action: "index_update", index: index, total: regexOccurrenceMap.length}`
+
+**Invalid Regex**: if an invalid regex pattern is sent to the background script, the error is caught and an invalid_regex action is returned to the popup to notify the user.
+- Message JSON: `{action: "invalid_regex", error: e.message}`
+
+**Next**: select the next occurrence. Removes the dark highlight from the current occurrence, and adds it to the next one, selecting the occurrence on the page.
+- Message JSON: `{action: 'next', regex: getSearchFieldText()}`
+
+**Previous**: select the previous occurrence. Removes the dark highlight from the current occurrence, and adds it to the next one, selecting the occurrence on the page.
+- Message JSON: `{action: 'previous', regex: getSearchFieldText()}`
+
+**Close**: Close the popup. Remove all markup from the webpage, close scripts.
+- Message JSON: `{action: 'close', regex: getSearchFieldText()`
 
 ## Models
+Implementing a robust solution to highlighting occurrences of a regex in a page will not be a simple task. Web pages have vastly varying DOMs, and thus have vastly varying content structures. There are several factors that come into play when dealing with text on a page. How are text boundaries defined? How are whitespaces handled? How is text grouped together? How do we highlight text that is split over multiple elements?
+
+There are no simple answers to these questions. Parsing the DOM into something useful will require a rather complex set of algorithms.
+
+Lets tackle each aspect one at a time.
+
+### Text Grouping
+The positioning of text that appears in a web page is determined by its ancestor elements. There are two determining types of elements that dictate how text is grouped together. These types are: _inline_ and _block_ elements.
+
+Text nodes that exist in an inline element will appear inline with the elements that are siblings to it. For example:
+```
+text node
+<span>inline element1</span><a>inline element 2</a>
+text node<b>inline element3</b>
+```
+will render to
+```
+text node inline element1inline element 2 text nodeinline element3
+```
+
+Text nodes that exist in a block element will appear as a block. All nodes that are children to the block element will be grouped together. Nested block elements effectively split the elements into more groups.
+
+```
+<div>
+      text node
+     <span>inline element1</span>text node
+     <div>
+            subgroup
+     </div>
+</div>
+```
+will render to
+```
+text node inline element1text node
+subgroup
+```
+
+The following is a list of all inline elements. Block elements are all elements that do not appear in this list:
+
+|  |  |  |  |  |  |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| a | b | big | i | small | tt |
+| abbr | acronym | cite | code | dfn | em |
+| kbd | strong | samp | time | var | bdo |
+| br | img | map | object | q | script |
+| span | sub | sup | button | input | label |
+| select | textarea |  |  |  |  |
+
+### Building Representation of DOM
+As mentioned in the scripts section, the background script is essentially the main script where all the logic behind the application lives. However, the background script does not run in the context of the web page. This poses a problem. How is the background script going to parse through the DOM to find text to match the regex against? 
+
+The solution is to build a model of the DOM in the content script, and send it to the background script through the Message API. The purpose of the model object is to build a list of text groups that a regex can be matched against, but also include some identifiers to the actual nodes in the DOM that will be used when highlighting.  Thus, the content script's only tasks are to group text nodes, inject UUIDs into the DOM that point to those nodes, format the text in the text nodes according to the whitespace rules (see below), and then send the information back to the background script.
+
+This is what the object will look like:
+For this HTML:
+```
+<html>
+     <!-- Should ignore comments -->
+     <p>This is some text in a paragragh</p>
+     <p>Some text<span>with nested elements</span></p>
+     <div>
+          <p>With formatting</p>
+          <table>
+               <tr>
+                    <td>some text in a table!</td>
+                    <td>some more text in a table!</td>
+               </tr>
+          </table>
+          <a href="">a link</a>
+     </div>
+</html>
+```
+The model object will have this format:
+```
+{ 0: { group: [ {groupIndex: 0, text: "This is some text in a paragraph", elementUUID: "..." } ] },
+  1: { group: [ {groupIndex: 0, text: "Some text", elementUUID: "..." }, {groupIndex: 1, text: "with nested elements", elementUUID: "..." } ] },
+  2: { group: [ {groupIndex: 0, text: "with formatting", elementUUID: "..." } ] },
+  3: { group: [ {groupIndex: 0, text: "some text in a table!", elementUUID: "..." } ] },
+  4: { group: [ {groupIndex: 0, text: "some more text in a table!", elementUUID: "..." } ] },
+  5: { group: [ {groupIndex: 0, text: "a link", elementUUID: "..." } ] } }
+```
+
+### Building Occurrence Map
+Once the DOM model object is received from the content script, we need to try to match the regular expression against it. The DOM model object is still a bit raw, meaning it still requires further processing until this is possible. Our goal is to create an object that represents all occurrences of the regex in the DOM.
+
+To do this, we will create a new object, called an occurrence map, that will have all the information needed by the highlighter. Using the DOM model object, in each text group, all text nodes are combined into a single string, and the regex is matched against it. If the match returns true, an entry in the occurrence map is created. If a regex matches multiple times in the string, the `count` field is used to represent how many occurrences of the regex. The entry also has a list of all the UUIDs in that text group.
+
+Using our previous example and the model object constructed from it, and assuming we are looking for the pattern `text`, the occurrence map object should have the following format:
+```
+{ 0: { text: "This is some text in a paragraph", uuids: ["..."], count: 1},
+  1: { text: "Some text with nested elements", uuids: ["...", "..."], count: 1},
+  2: { text: "some text in a table!", uuids: ["..."], count: 1},
+  3: { text: "some more text in a table!", uuids: ["..."], count: 1},
+  occurrenceIndexMap: { 0: { groupIndex: 0, subIndex: 0 }, 1: { groupIndex: 1, subIndex: 0 }, 2: { groupIndex: 2, subIndex: 0 }, 3: { groupIndex: 3, subIndex: 0 }, }, length: 4, groups: 4 }
+```
+
+So, text nodes in a text group are collapsed into a single string. The UUIDs associated to those text nodes are put into an array. The regex is matched against it, and the match count is kept. Every matched text group has an entry in the occurrence map. The `occurrenceMapIndex` field maps the global occurrence indices to individual groups (useful when there are multiple matches in a single text group). There should be as many entries in `occurrenceIndexMap` as the number that appears in the popup as the total number of occurrences. The `length` field is the total number of occurrences. The `groups` field is the number of text groups matched (useful when iterating over the occurrence groups).
+
+### Highlight Text Spread Over Multiple Elements
+Suppose we have the following:
+```
+<div>
+     some text
+     <span style="blah">that has style</span>
+</div>
+```
+
+To highlight `some text that`, we need to wrap the next nodes (or portions of text nodes) with our markup. So the above example with `some text that` highlighted will appear as follows:
+
+```
+<div>
+     <span style="highlight">some text</span>
+     <span style="blah"><span style="highlight">that</span> has style</span>
+</div>
+```
+
+When highlighting matches of a regular expression, we will need to do the following:
+- Create two static UUIDs. One will be for yellow highlights, one will be for orange highlights.
+- Inject CSS into the web page, with two styles. One style for the yellow highlight UUID class, and the other for the orange highlight UUID class.
+- Find the most parent element from the list of UUIDs received. This will be used to find and contain the text group, and establish an iterator (using TreeWalker) over all nodes in that particular group.
+- Following the rules of whitespaces (see below), attempt to match the regex to the text nodes. Keep note that you may not be able to match over single text nodes. You will have to match over multiple 
+text nodes (while taking into account whitespace rules, grouping rules, etc).
+- For every match, wrap the matched text with an inline `<span>`. Assign to the class attribute a static UUID for yellow highlights, and also an occurrence identifier. This identifier will have the format `F-OCC#`. This will be used to easily find occurrences later on.
+- To highlight a specific occurrence in a darker color, use the identifier class to find the current index and remove the orange highlight UUID. Then find the new index and add the orange highlight UUID.
 
 ## Rules
+### Whitespace Rules
+Whitespace appears everywhere in the DOM. Text nodes that contain only whitespace and carriage return characters--used for formatting the raw html source--exist everywhere, making it difficult filter out whitespace that is visible on the page.
+
+When parsing the DOM to build the DOM model object, the TreeWalker makes use of a filter function that determines which nodes to skip. The function works by checking if 1) the text contains any non-whitespace characters, and 2) if the text nodes contains only a single whitespace. In both these cases, the nodes are accepted and processed.
+
+Text nodes require further processing after they are accepted into the DOM model object. All groups of whitespace characters in text nodes appear as a single whitespace character when displayed by the web page. This is how the browser displays HTML. So, text like:
+<pre>|     test          test test|</pre>
+will appear as
+<pre>| test test test|</pre>
+
+There is, however, an exception to this rule, and this is with the `<pre>` element. The `pre` element is used for preformatted text. Text appearing in a pre element, or any element with the style `whitespace: pre` will appear exactly as written in the web page.
+
+Another important rule involves text nodes that are sibling to closing block element tags. All leading whitespace characters in such a text node will be collapsed and removed. As an example, `...</span>   text! ...` will render as `... text!`, but  `...</div>   text! ...` will render as `text!` on a new line.
