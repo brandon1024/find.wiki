@@ -1,9 +1,9 @@
 ## Contents:
-- [Preface]()
-- [Scripts]()
-- [Actions]()
-- [Models]()
-- [Rules]()
+- [Preface](https://github.com/brandon1024/find/wiki/API-Specification#preface)
+- [Scripts](https://github.com/brandon1024/find/wiki/API-Specification#scripts)
+- [Actions](https://github.com/brandon1024/find/wiki/API-Specification#actions)
+- [Models](https://github.com/brandon1024/find/wiki/API-Specification#models)
+- [Rules](https://github.com/brandon1024/find/wiki/API-Specification#rules)
 
 ## Preface
 
