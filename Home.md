@@ -22,11 +22,11 @@ With this, you are able to seek through each synchrotron test that either failed
 There are a number of chrome extensions currently available in the chrome extension store that advertise the ability of searching a web page using a regular expression. We have found that these tools either work partially, or simply do not work at all. This project is our attempt to fix that. Our goal is simple: a robust tool that users can count on.
 
 ## Who are we?
-| Brandon1024 | <sub>About Me</sub> |
+| &nbsp;<sub>Brandon1024</sub>&nbsp; | <sub>About Me</sub> |
 |-------------|:--------------------|
 | [<img src="https://avatars3.githubusercontent.com/u/22732449?v=3&s=460" width="128">](https://github.com/brandon1024) | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;My name is Brandon Richardson. I am a software engineering student studying at the University of New Brunswick in Fredericton.<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;From the time I starting coding in high school, I have developed an admiration for challenges and reward of developing robust and secure software. As someone passionate with mathematics, modeling and solving complicated problems with a blob of code really fascinates me. I have taken an interest in software architecture design, information security, and software performance.<br/>`Preferred languages and tools: Java, Javascript, Ruby (on Rails)`|
 
-| MichaelWalz11 | <sub>About Me</sub> |
+| &nbsp;<sub>MichaelWalz11</sub>&nbsp; | <sub>About Me</sub> |
 |---------------|:--------------------|
 | [<img src="https://avatars2.githubusercontent.com/u/27076448?v=3&s=460" width="128">](https://github.com/MikeWalz11) | |
 
