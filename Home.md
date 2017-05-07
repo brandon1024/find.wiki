@@ -21,8 +21,13 @@ With this, you are able to seek through each synchrotron test that either failed
 ## Why?
 
 ## Who are we?
+| Brandon1024           | About Me    |
+|:-----------------------|:-------------|
+| [<img src="https://avatars3.githubusercontent.com/u/22732449?v=3&s=460" width="128">](https://github.com/brandon1024) | My name is Brandon Richardson. I am a software engineering student studying at the University of New Brunswick in Fredericton. From the time I starting coding in high school, I have developed an admiration for challenges and reward of developing robust and secure software. As someone passionate with mathematics, modeling and solving complicated problems with a blob of code really fascinates me.<br/>`Preferred languages and tools: Java, Javascript, Ruby (on Rails)`|
 
-#### Brandon Richardson
+| MichaelWalz11 | About Me |
+|:---------------|:----------|
+| [<img src="https://avatars2.githubusercontent.com/u/27076448?v=3&s=460" width="128">](https://github.com/MikeWalz11) | Description |
 
 #### Michael Walz
 
