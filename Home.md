@@ -5,10 +5,10 @@ Welcome to the **{find+}** wiki! Here you will find a complete specification of 
 ## What is {find+}?
 **{find+}** is a browser extension for Google Chrome with the goal of effectively replacing the _find-in-page_ [`CTRL-F`] functionality. The main purpose of the extension is to allow users the ability to search a web page using [regular expressions](https://en.wikipedia.org/wiki/Regular_expression).
 
-One of our primary goals are to design the extension to look, feel, and behave much like the _find-in-page_ tool built into Chrome, but also giving the user more specialized tools.
+One of our primary goals are to design the extension to look, feel, and behave much like the _find-in-page_ tool built into Chrome, while remaining robust and feature rich.
 
 ## What can it do?
-At a broad level, our extension is designed to search and highlight text appearing in a web page. This includes HTML web pages, XML documents, and plain text files.
+At a broad level, our extension is designed to search and highlight text appearing a browser document. This includes HTML web pages, XML documents, and plain text files.
 
 Let's assume you're a software developer working for NASA. The codebase you are working on is massive and has thousands of unit tests. You make some changes, write some tests, and push to the remote repository. After 30 minutes, you discover that some of the tests failed in the continuous integration build. Hmm. It must have broken somewhere in the `Synchrotron` component, but you aren't sure, so you write a regular expression to find in the build history where the tests broke:
 ```
@@ -19,6 +19,7 @@ With this, you are able to seek through each synchrotron test that either failed
 ## How does it work?
 
 ## Why?
+There are a number of chrome extensions currently available in the chrome extension store that advertise the ability of searching a web page using a regular expression. We have found that these tools either work partially, or simply do not work at all. This project is our attempt to fix that. Our goal is simple: a robust tool that users can count on.
 
 ## Who are we?
 | Brandon1024 | <sub>About Me</sub> |
