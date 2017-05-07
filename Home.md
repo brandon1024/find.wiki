@@ -5,7 +5,7 @@ Welcome to the **{find+}** wiki! Here you will find a complete specification of 
 ## What is {find+}?
 **{find+}** is a browser extension for Google Chrome with the goal of effectively replacing the _find-in-page_ [`CTRL-F`] functionality. The main purpose of the extension is to allow users the ability to search a web page using [regular expressions](https://en.wikipedia.org/wiki/Regular_expression).
 
-We designed the extension to look, feel, and behave much like the _find-in-page_ tool built into Chrome. 
+One of our primary goals are to design the extension to look, feel, and behave much like the _find-in-page_ tool built into Chrome, but also giving the user more specialized tools.
 
 ## What can it do?
 At a broad level, our extension is designed to search and highlight text appearing in a web page. This includes HTML web pages, XML documents, and plain text files.
