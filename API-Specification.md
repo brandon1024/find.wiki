@@ -23,7 +23,7 @@ The following document is a complete overview of the find+ internal API.
 **highlighter.js**: The purpose of the highlighter is to highlight specific occurrences of the regular expression in the web page.
 
 ## Actions
-##### An _action_ is some event--a type of interaction with the user. There are four main actions:
+##### An _action_ is some event--a type of interaction with the user. The following is a list of all actions.
 | <sup>Sender</sup> | <sup>Recipient</sup> | <sup>Action Keyword</sup> | <sup>Payload</sup> | <sup>Description</sup> |
 | :--- | :--- | :--- | :--- | :--- |
 | <sup>popup.js</sup> | <sup>backend.js</sup> | <sup>update</sup> | <sup>{action: 'update', regex: 'regular expression'}</sup> | <sup>The update action issues a notice to the background script that the regular expression has been updated by the user. This occurs on any keystroke in the search field.</sup> |
@@ -38,8 +38,9 @@ The following document is a complete overview of the find+ internal API.
 | <sup>backend.js</sup> | <sup>highlighter.js</sup> | <sup>highlight_update</sup>   | <sup>{action: 'highlight_update', occurrenceMap: regexOccurrenceMap, index: index, regex: regex}</sup>    | <sup>The highlight_update action is used to notify the highlighter script that the regular expression has been changed by the user. All highlights are removed from the page, and the  new highlights are created.</sup> |
 | <sup>backend.js</sup> | <sup>highlighter.js</sup> | <sup>highlight_seek</sup> | <sup>{action: 'highlight_seek', occurrenceMap: regexOccurrenceMap, index: index, regex: regex}</sup> | <sup>The highlight_seek action is used to move the highlight focus to a given occurrence in the page.</sup> |
 | <sup>backend.js</sup> | <sup>highlighter.js</sup> | <sup>highlight_restore</sup> | <sup>{action: 'highlight_restore'}</sup> | <sup>The highlight_restore action is used to remove all highlighting markup from the page.</sup> |
+
 ## Models
-Implementing a robust solution to highlighting occurrences of a regex in a page will not be a simple task. Web pages have vastly varying DOMs, and thus have vastly varying content structures. There are several factors that come into play when dealing with text on a page. How are text boundaries defined? How are whitespaces handled? How is text grouped together? How do we highlight text that is split over multiple elements?
+Implementing a robust solution to highlighting occurrences of a regex in a page is not a simple task. Web pages have vastly varying DOMs, and thus have vastly varying content structures. There are several factors that come into play when dealing with text on a page. How are text boundaries defined? How are whitespaces handled? How is text grouped together? How do we highlight text that is split over multiple elements?
 
 There are no simple answers to these questions. Parsing the DOM into something useful will require a rather complex set of algorithms.
 
@@ -156,8 +157,8 @@ To highlight `some text that`, we need to wrap the next nodes (or portions of te
 ```
 
 When highlighting matches of a regular expression, we will need to do the following:
-- Create two static UUIDs. One will be for yellow highlights, one will be for orange highlights.
-- Inject CSS into the web page, with two styles. One style for the yellow highlight UUID class, and the other for the orange highlight UUID class.
+- Create two static identifiers. One will be for yellow highlights, one will be for orange highlights.
+- Inject CSS into the web page, with two styles. One style for the yellow highlight identifier class, and the other for the orange highlight UUID class.
 - Find the most parent element from the list of UUIDs received. This will be used to find and contain the text group, and establish an iterator (using TreeWalker) over all nodes in that particular group.
 - Following the rules of whitespaces (see below), attempt to match the regex to the text nodes. Keep note that you may not be able to match over single text nodes. You will have to match over multiple 
 text nodes (while taking into account whitespace rules, grouping rules, etc).
