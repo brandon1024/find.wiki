@@ -1,5 +1,6 @@
 ## Contents
 - Q: [What is a regular expression?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-what-is-a-regular-expression)
+- Q: [How can I install the extension?]()
 - Q: [I see a specific word on the page, but searching does not highlight it.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-see-a-specific-word-on-the-page-but-searching-does-not-highlight-it)
 - Q: [I like being able to use `CTRL-F` to search something. Are there shortcuts for find+?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-like-being-able-to-use-ctrl-f-to-search-something-are-there-shortcuts-for-find)
 - Q: [Does find+ modify the website source code in any way?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-does-find-modify-the-website-source-code-in-any-way)
@@ -10,6 +11,23 @@ A regular expression (often called regex, regexp or simply, pattern) is a sequen
 For instance, the regular expression `hello?` does not look for the exact substring `hello?` in a given string. The question mark symbol is a metacharacter used to describe an optional character. Thus, our example instead looks for a pattern, matching the characters `hell` optionally followed by the character `o`.
 
 For an exhaustive list of all metacharacters supported by the find+ extension, refer to the [MDN Javascript Regular Expressions article](https://developer.mozilla.org/en/docs/Web/JavaScript/Guide/Regular_Expressions).
+
+## Q: How can I install the extension?
+The **{find+}** Chrome extension is still under development and thus not available through the Chrome Web Store at this time. Release to the Chrome Web Store will arrive before long, and in the meantime you can install the extension by using Developer Mode under the Chrome extension settings. These steps will help you get started.
+
+Before you begin, ensure that you install the extension from the `master` branch. All other branches are under active development, which may not be stable.
+
+First, you will need to clone the repository to your local machine. You can do this by clicking the green `Clone or Download` button in GitHub. If you are comfortable using git, you can copy the HTTPS clone link to your clipboard and clone the repository to a location on your local machine by running the following command in the terminal:
+
+```
+cd <directory you want to clone to>
+git clone <clone link from clipboard>
+```
+<sup>Note: If you are using a Windows machine, you may need to install git [here](https://git-for-windows.github.io/).</sup>
+
+Otherwise, you can click `Download ZIP` and extract the source files to a location on your computer. Ensure you are viewing the `master` branch.
+
+To install the extension in Chrome, navigate to the Settings page in Chrome and click `Extensions` on the left. Enabling Developer Mode will show a button to `Load Unpacked Extension`, which you can use to navigate to the parent folder of the extension.
 
 ## Q: I see a specific word on the page, but searching does not highlight it.
 Two things may be happening here. Are you sure the text you entered into the search field in the extension is a correctly formatted regular expression? Try testing the regular expression using [this tool](http://regexr.com/). If formatted incorrectly, the search may look for very different patterns in the webpage than what you are looking for. The regex may also cause an error, preventing the search from happening at all.
