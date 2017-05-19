@@ -1,5 +1,5 @@
 ## Release History:
-- [1.1.0-pre-alpha]()
+- [1.1.0-pre-alpha](https://github.com/brandon1024/find/wiki/Release-History#release-version-110-pre-alpha)
 
 ## Release Version 1.1.0-pre-alpha
 ### Overview
