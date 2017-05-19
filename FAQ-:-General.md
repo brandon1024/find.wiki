@@ -26,6 +26,12 @@ Yes, find+ has a number of useful keyboard shortcuts. Below is a list of all sup
 | SHIFT-ENTER       | Return to the previous occurrence of the regular expression in the page |
 | CTRL-ENTER        | Close the extension popup                                               |
 
+If you would like to use `CTRL-F` instead to replace the native find-in-page tool entirely, you may also change the keyboard shortcut used to open the extension by following these steps:
+1. Navigate to the `Extensions` settings page in Chrome. Do this easily by typing `chrome://extensions/` in the URL navigation bar.
+2. In the bottom right of the extensions list, click `Keyboard shortcuts`. This will make appear a dialog where you can modify the shortcuts for your installed extensions.
+3. Locate the shortcut settings for find+. Click the input field located to the right of the label `Activate the extension`.
+4. Press the combination of keys you would like to use to open the extension. Once complete, press `OK`.
+
 ## Q: Does find+ modify the website source code in any way?
 In short, yes. Our extension does in fact modify the source code of the webpage. We must do so in order to group text and highlight certain characters on the page. However, once the extension closes, all of our markup is removed and the webpage is restored to its original state. This is done by keeping a list of identifiers to each markup element we add, and unwrapping those elements on exit.
 
