@@ -1,4 +1,5 @@
 ## Preface
+The following document is a complete overview of the find+ internal API.
 
 ## Contents:
 - [Scripts](https://github.com/brandon1024/find/wiki/API-Specification#scripts)
@@ -7,37 +8,36 @@
 - [Rules](https://github.com/brandon1024/find/wiki/API-Specification#rules)
 
 ## Scripts
-`popup.js` <--> `backend.js` <--> `content.js` --> `highlighter.js`
+```
+`popup.js` <--> `backend.js` <---> `content.js`
+                               |
+                               -->`highlighter.js`
+```
 
-**popup.js**: This is essentially the `controller` of our extension. It acts as the single body that deals with handling button click events, input change events, displaying the index in the popup, etc. No business logic should exist here.
+**popup.js**: This is essentially the `controller` of our extension. It acts as the single body that deals with handling button click events, input change events, displaying the index in the popup, etc. No business logic should exist here. It exists only to pass and receive data from the background script.
 
-**backend.js**: This is the background script of our extension. It handles all the communication between the `popup.js` and `content.js`. This is where business logic will exist. 
+**backend.js**: This is the background script of our extension. It handles all the communication between the `popup.js` and `content.js`. The background script is responsible for receiving user input cues from the popup script, and dispatching various actions. A significant job performed by the background script is to search the DOM model object for occurrences of the specified regular expression to build an occurrence map (used by the highlighter).
 
-**content.js**: This is the content script that runs in the context of the web page (and not the extension). This will used to access the page elements.
+**content.js**: This is the content script that runs in the context of the web page (and not the extension). It is used to construct a model of the webpage's document object model, to be used by the background script for searching, and then by the highlighter for highlighting.
+
+**highlighter.js**: The purpose of the highlighter is to highlight specific occurrences of the regular expression in the web page.
 
 ## Actions
-##### An _action_ is some event--a type of interaction with the user. There will be four main actions:
-**Init**: when the first regex pattern is sent to the background script, the webpage is parsed into a document model (see below). This document model persists as long as the webpage.
-- Message JSON: `{action: "init"}`
-
-**Update**: when the regex search field sees a keypress event, the update action is invoked. The update action will remove all previous highlights from the page, parses the DOM for matching text, and highlights all occurrences of the specified regex. The first occurrence is highlighted in a darker color, and is selected in the page.
-- Message JSON: `{action: 'update', regex: getSearchFieldText()}`
-
-**Index Update**: when an update action occurs, an index_update is sent back to the popup with the current occurrence index and the total number of occurrences in the page.
-- Message JSON: `{action: "index_update", index: index, total: regexOccurrenceMap.length}`
-
-**Invalid Regex**: if an invalid regex pattern is sent to the background script, the error is caught and an invalid_regex action is returned to the popup to notify the user.
-- Message JSON: `{action: "invalid_regex", error: e.message}`
-
-**Next**: select the next occurrence. Removes the dark highlight from the current occurrence, and adds it to the next one, selecting the occurrence on the page.
-- Message JSON: `{action: 'next', regex: getSearchFieldText()}`
-
-**Previous**: select the previous occurrence. Removes the dark highlight from the current occurrence, and adds it to the next one, selecting the occurrence on the page.
-- Message JSON: `{action: 'previous', regex: getSearchFieldText()}`
-
-**Close**: Close the popup. Remove all markup from the webpage, close scripts.
-- Message JSON: `{action: 'close', regex: getSearchFieldText()`
-
+##### An _action_ is some event--a type of interaction with the user. There are four main actions:
+| <sup>Sender</sup> | <sup>Recipient</sup> | <sup>Action Keyword</sup> | <sup>Payload</sup> | <sup>Description</sup> |
+| :--- | :--- | :--- | :--- | :--- |
+| <sup>popup.js</sup> | <sup>backend.js</sup> | <sup>update</sup> | <sup>{action: 'update', regex: 'regular expression'}</sup> | <sup>The update action issues a notice to the background script that the regular expression has been updated by the user. This occurs on any keystroke in the search field.</sup> |
+| <sup>popup.js</sup> | <sup>backend.js</sup> | <sup>next</sup> | <sup>{action: 'next'}</sup> | <sup>The next action notifies the background script to seek the focused occurrence highlight forward.</sup> |
+| <sup>popup.js</sup> | <sup>backend.js</sup> | <sup>previous</sup> | <sup>{action: 'previous'}</sup> | <sup>The next action notifies the background script to seek the focused occurrence highlight backward.</sup> |
+| <sup>backend.js</sup> | <sup>popup.js</sup> | <sup>index_update</sup> | <sup>{action: 'index_update', index: viewableIndex, total: regexOccurrenceMap.length}</sup> | <sup>The index_update action notifies the extension popup script that the highlighter focus was changed. This is used by the popup script to update the extension occurrence index.</sup> |
+| <sup>backend.js</sup> | <sup>popup.js</sup> | <sup>empty_regex</sup> | <sup>{action: 'empty_regex'}</sup> | <sup>The empty_regex action notifies the extension popup script that an empty string was received as regex. This is used to reset the UI elements in the extension popup.</sup> |
+| <sup>backend.js | <sup>popup.js</sup> | <sup>invalid_regex</sup> | <sup>{action: "invalid_regex", error: e.message}</sup> | <sup>Similar to the empty_regex action, this action notifies the extension popup script that the regular expression entered by the user was invalid and threw an error. This is used to reset the UI elements in the extension popup.</sup> |
+| <sup>backend.js | <sup>content.js</sup> | <sup>init</sup> | <sup>{action: 'init'}</sup> | <sup>The init action notifies the content script to construct a DOM model object and send back to the background script.</sup> |
+| <sup>backend.js | <sup>content.js</sup> | <sup>update</sup> | <sup>{action: 'update'}</sup> | <sup>The update action has no effect on the content script. A simple success: true flag is returned to the background script.</sup> |
+| <sup>backend.js</sup> | <sup>content.js</sup> | <sup>restore</sup> | <sup>{action: 'restore', uuids: uuids}</sup>                                                              | <sup>The restore action is used to remove injected markup from the webpage to restore it to its previous state. The uuid field is an array of uuids pointing to elements created with the DOM model object.</sup> |
+| <sup>backend.js</sup> | <sup>highlighter.js</sup> | <sup>highlight_update</sup>   | <sup>{action: 'highlight_update', occurrenceMap: regexOccurrenceMap, index: index, regex: regex}</sup>    | <sup>The highlight_update action is used to notify the highlighter script that the regular expression has been changed by the user. All highlights are removed from the page, and the  new highlights are created.</sup> |
+| <sup>backend.js</sup> | <sup>highlighter.js</sup> | <sup>highlight_seek</sup> | <sup>{action: 'highlight_seek', occurrenceMap: regexOccurrenceMap, index: index, regex: regex}</sup> | <sup>The highlight_seek action is used to move the highlight focus to a given occurrence in the page.</sup> |
+| <sup>backend.js</sup> | <sup>highlighter.js</sup> | <sup>highlight_restore</sup> | <sup>{action: 'highlight_restore'}</sup> | <sup>The highlight_restore action is used to remove all highlighting markup from the page.</sup> |
 ## Models
 Implementing a robust solution to highlighting occurrences of a regex in a page will not be a simple task. Web pages have vastly varying DOMs, and thus have vastly varying content structures. There are several factors that come into play when dealing with text on a page. How are text boundaries defined? How are whitespaces handled? How is text grouped together? How do we highlight text that is split over multiple elements?
 
