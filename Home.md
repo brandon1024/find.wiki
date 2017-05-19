@@ -3,7 +3,7 @@
 Welcome to the **{find+}** wiki! Here you will find a complete specification of the extension, including the user interface components, release history, and internal API. If you have a question, it can be answered here. Just click a page to begin your journey!
 
 ## What is {find+}?
-**{find+}** is a browser extension for Google Chrome with the goal of effectively replacing the _find-in-page_ [`CTRL-F`] functionality. The main purpose of the extension is to allow users the ability to search a web page using [regular expressions](https://en.wikipedia.org/wiki/Regular_expression).
+**{find+}** is a browser extension for Google Chrome with the goal of effectively replacing the _find-in-page_ [`CTRL-F`] functionality. The main purpose of the extension is to allow users the ability to search a web page using [regular expressions](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-what-is-a-regular-expression).
 
 One of our primary goals are to design the extension to look, feel, and behave much like the _find-in-page_ tool built into Chrome, while remaining robust and feature rich.
 
@@ -31,4 +31,4 @@ There are a number of chrome extensions currently available in the chrome extens
 | [<img src="https://avatars2.githubusercontent.com/u/27076448?v=3&s=460" width="128"/>](https://github.com/MikeWalz11) | |
 
 ## Where are the pop-tarts?
-Wouldn't you like to know?<img src="http://www.hrwiki.org/w/images/1/18/Poptart.PNG" width="20"/>
+Wouldn't you like to know? <img src="http://www.hrwiki.org/w/images/1/18/Poptart.PNG" width="20"/>
