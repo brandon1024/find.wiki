@@ -1,3 +1,6 @@
+## Release History:
+- [1.1.0-pre-alpha]()
+
 ## Release Version 1.1.0-pre-alpha
 ### Overview
 This is the initial (pre) release for the find+ chrome extension. It is the first working version, and has a few known bugs that are currently being addressed. The purpose of this release is to provide a prototypical proof of concept. In its current form, the extension is fully functional; it correctly highlights occurrences of a regular expression on a page.
