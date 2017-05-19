@@ -1,12 +1,14 @@
+## Preface
+
 ## Contents:
-- [Preface]()
 - [IDE]()
 - [Cloning the Repository]()
 - [Installing the Extension in Chrome]()
 
-## Preface
-
 ## IDE
+<img src="https://cdn.worldvectorlogo.com/logos/webstorm-icon.svg" width="128" align="right" />
+
+
 
 ## Cloning the Repository
 
