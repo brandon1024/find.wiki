@@ -1,4 +1,4 @@
-![test](images/find+.png)
+[[/images/find+.png]]
 
 Welcome to the **{find+}** wiki! Here you will find a complete specification of the extension, including the user interface components, release history, and internal API. If you have a question, it can be answered here. Just click a page to begin your journey!
 
