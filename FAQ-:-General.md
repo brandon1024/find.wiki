@@ -6,10 +6,23 @@ For instance, the regular expression `hello?` does not look for the exact substr
 For an exhaustive list of all metacharacters supported by the find+ extension, refer to the [MDN Javascript Regular Expressions article](https://developer.mozilla.org/en/docs/Web/JavaScript/Guide/Regular_Expressions).
 
 ## Q: I see a specific word on the page, but searching does not highlight it.
-Answer
+Two things may be happening here. Are you sure the text you entered into the search field in the extension is a correctly formatted regular expression? Try testing the regular expression using [this tool](http://regexr.com/). If formatted incorrectly, the search may look for very different patterns in the webpage than what you are looking for. The regex may also cause an error, preventing the search from happening at all.
+
+Another possibility is that the webpage is formatted in a way that we did not expect. If this is the case, we encourage you to [log an issue](https://github.com/brandon1024/find/issues) to help us find and fix this. Be sure to check out our [guidelines](https://github.com/brandon1024/find/blob/master/CONTRIBUTING.md#reporting-an-issue) on creating issues before you start.
 
 ## Q: I like being able to use `CTRL-F` to search something. Are there shortcuts for find+?
-Answer
+Yes, find+ has a number of useful keyboard shortcuts. Below is a list of all supported keyboard shortcuts:
+
+| Keyboard Shortcut | Action                                                                  |
+| :----------------- | :--------------------------------------------------------------------- |
+| CTRL-SHIFT-F      | Open the extension popup and select text in the search-field            |
+| ENTER             | Advance to the next occurrence of the regular expression in the page    |
+| SHIFT-ENTER       | Return to the previous occurrence of the regular expression in the page |
+| CTRL-ENTER        | Close the extension popup                                               |
 
 ## Q: Does find+ modify the website source code in any way?
-Answer
+In short, yes. Our extension does in fact modify the source code of the webpage. We must do so in order to group text and highlight certain characters on the page. However, once the extension closes, all of our markup is removed and the webpage is restored to its original state. This is done by keeping a list of identifiers to each markup element we add, and unwrapping those elements on exit.
+
+It is possible under certain circumstances for some of our markup to remain in the webpage. This might occur in dynamic webpages, where our markup is modified by the website preventing us to reference it when closing the extension. In this case, reloading the webpage will restore it.
+
+Our modifications to the webpage's source code are limited to only adding inline `span` elements to wrap pieces of text. In no situation is code injected into the webpage that could potentially modify the structure of the webpage, change styles, or programmatically click links or buttons.
