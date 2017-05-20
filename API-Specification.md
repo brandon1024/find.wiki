@@ -1,7 +1,7 @@
 ## Preface
 The following document is a complete overview of the find+ internal API.
 
-## Contents:
+## Contents
 - [Scripts](https://github.com/brandon1024/find/wiki/API-Specification#scripts)
 - [Actions](https://github.com/brandon1024/find/wiki/API-Specification#actions)
 - [Models](https://github.com/brandon1024/find/wiki/API-Specification#models)
