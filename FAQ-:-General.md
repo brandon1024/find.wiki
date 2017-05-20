@@ -1,6 +1,7 @@
 ## Contents
 - Q: [What is a regular expression?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-what-is-a-regular-expression)
 - Q: [How can I install the extension?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-how-can-i-install-the-extension)
+- Q: [The extension keeps closing whenever I use the page scrollbars or click anything on the page.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-the-extension-keeps-closing-whenever-i-use-the-page-scrollbars-or-click-anything-on-the-page)
 - Q: [I see a specific word on the page, but searching does not highlight it.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-see-a-specific-word-on-the-page-but-searching-does-not-highlight-it)
 - Q: [I like being able to use `CTRL-F` to search something. Are there shortcuts for find+?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-like-being-able-to-use-ctrl-f-to-search-something-are-there-shortcuts-for-find)
 - Q: [Does find+ modify the website source code in any way?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-does-find-modify-the-website-source-code-in-any-way)
@@ -28,6 +29,9 @@ git clone <clone link from clipboard>
 Otherwise, you can click `Download ZIP` and extract the source files to a location on your computer. Ensure you are viewing the `master` branch.
 
 To install the extension in Chrome, navigate to the Settings page in Chrome and click `Extensions` on the left. Enabling Developer Mode will show a button to `Load Unpacked Extension`, which you can use to navigate to the parent folder of the extension.
+
+## Q: The extension keeps closing whenever I use the page scrollbars or click anything on the page.
+This is unfortunately a limitation across all chrome extensions. Clicking or selecting anything outside of the extension popup will close the extension. This is a user interface decision made by the Chrome developers. You can read more on this topic [here](https://developer.chrome.com/extensions/faq#faq-persist-popups).
 
 ## Q: I see a specific word on the page, but searching does not highlight it.
 Two things may be happening here. Are you sure the text you entered into the search field in the extension is a correctly formatted regular expression? Try testing the regular expression using [this tool](http://regexr.com/). If formatted incorrectly, the search may look for very different patterns in the webpage than what you are looking for. The regex may also cause an error, preventing the search from happening at all.
