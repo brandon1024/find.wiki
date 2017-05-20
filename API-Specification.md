@@ -159,10 +159,9 @@ To highlight `some text that`, we need to wrap the next nodes (or portions of te
 When highlighting matches of a regular expression, we will need to do the following:
 - Create two static identifiers. One will be for yellow highlights, one will be for orange highlights.
 - Inject CSS into the web page, with two styles. One style for the yellow highlight identifier class, and the other for the orange highlight UUID class.
-- Find the most parent element from the list of UUIDs received. This will be used to find and contain the text group, and establish an iterator (using TreeWalker) over all nodes in that particular group.
-- Following the rules of whitespaces (see below), attempt to match the regex to the text nodes. Keep note that you may not be able to match over single text nodes. You will have to match over multiple 
-text nodes (while taking into account whitespace rules, grouping rules, etc).
-- For every match, wrap the matched text with an inline `<span>`. Assign to the class attribute a static UUID for yellow highlights, and also an occurrence identifier. This identifier will have the format `F-OCC#`. This will be used to easily find occurrences later on.
+- Build a set of objects that will be used to match the regex against text spread over multiple nodes using text group UUIDs.
+- Following the rules of whitespaces (see below), attempt to match the regex to the text nodes.
+- For every match, wrap the matched text with an inline `<span>`. Assign to the class attribute the static identifier for yellow highlights, and also an occurrence identifier. This identifier will have the format `find-ext-occr#`. This will be used to easily find occurrences later on.
 - To highlight a specific occurrence in a darker color, use the identifier class to find the current index and remove the orange highlight UUID. Then find the new index and add the orange highlight UUID.
 
 ## Rules
