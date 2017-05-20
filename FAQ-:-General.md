@@ -31,7 +31,11 @@ Otherwise, you can click `Download ZIP` and extract the source files to a locati
 To install the extension in Chrome, navigate to the Settings page in Chrome and click `Extensions` on the left. Enabling Developer Mode will show a button to `Load Unpacked Extension`, which you can use to navigate to the parent folder of the extension.
 
 ## Q: The extension keeps closing whenever I use the page scrollbars or click anything on the page.
-This is unfortunately a limitation across all chrome extensions. Clicking or selecting anything outside of the extension popup will close the extension. This is a user interface decision made by the Chrome developers. You can read more on this topic [here](https://developer.chrome.com/extensions/faq#faq-persist-popups).
+This is unfortunately a limitation across all chrome extensions. Clicking or selecting anything outside of the extension popup will close the extension. This is a user interface decision made by the Chrome developers. You can read more on this topic [here](https://developer.chrome.com/extensions/faq#faq-persist-popups) or [this Stack Overflow thread](http://stackoverflow.com/a/4148839).
+
+A potential workaround, allowing you to select text or buttons on a page, is to right click in the extension popup, and select `inspect`. This will bring up the developer tools in a separate window, but will keep the extension open when selecting elements on a web page. As long as the developer tools window remains open, you are free to select text on the page.
+
+Do note that closing the developer tools window will also cause the extension popup to close.
 
 ## Q: I see a specific word on the page, but searching does not highlight it.
 Two things may be happening here. Are you sure the text you entered into the search field in the extension is a correctly formatted regular expression? Try testing the regular expression using [this tool](http://regexr.com/). If formatted incorrectly, the search may look for very different patterns in the webpage than what you are looking for. The regex may also cause an error, preventing the search from happening at all.
