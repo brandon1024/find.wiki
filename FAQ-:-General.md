@@ -5,7 +5,7 @@
 - Q: [I see a specific word on the page, but searching does not highlight it.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-see-a-specific-word-on-the-page-but-searching-does-not-highlight-it)
 - Q: [I like being able to use `CTRL-F` to search something. Are there shortcuts for find+?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-like-being-able-to-use-ctrl-f-to-search-something-are-there-shortcuts-for-find)
 - Q: [Does find+ modify the website source code in any way?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-does-find-modify-the-website-source-code-in-any-way)
-- Q: [Is the extension compatible with browsers other than Chrome?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-does-find-modify-the-website-source-code-in-any-way)
+- Q: [Is the extension compatible with browsers other than Chrome?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-compatible-with-browsers-other-than-google-chrome)
 
 ## Q: What is a regular expression?
 A regular expression (often called regex, regexp or simply, pattern) is a sequence of special characters and symbols often used to search and replace certain _patterns_ in text. It allows you to be very specific or very general about what you are looking for in a piece of text. Regular expressions are formed using a combination of a set of special metacharacters and regular characters. Characters used in a regular expression are interpreted differently depending on their context.
