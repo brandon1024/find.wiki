@@ -3,6 +3,7 @@
 - Q: [How can I install the extension?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-how-can-i-install-the-extension)
 - Q: [The extension keeps closing whenever I use the page scrollbars or click anything on the page.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-the-extension-keeps-closing-whenever-i-use-the-page-scrollbars-or-click-anything-on-the-page)
 - Q: [I see a specific word on the page, but searching does not highlight it.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-see-a-specific-word-on-the-page-but-searching-does-not-highlight-it)
+- Q: [The extension does not seem to work when viewing a PDF.]()
 - Q: [I like being able to use `CTRL-F` to search something. Are there shortcuts for find+?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-like-being-able-to-use-ctrl-f-to-search-something-are-there-shortcuts-for-find)
 - Q: [Does find+ modify the website source code in any way?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-does-find-modify-the-website-source-code-in-any-way)
 - Q: [Is find+ compatible with browsers other than Google Chrome?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-compatible-with-browsers-other-than-google-chrome)
@@ -42,6 +43,9 @@ Do note that closing the developer tools window will also cause the extension po
 Two things may be happening here. Are you sure the text you entered into the search field in the extension is a correctly formatted regular expression? Try testing the regular expression using [this tool](http://regexr.com/). If formatted incorrectly, the search may look for very different patterns in the webpage than what you are looking for. The regex may also cause an error, preventing the search from happening at all.
 
 Another possibility is that the webpage is formatted in a way that we did not expect. If this is the case, we encourage you to [log an issue](https://github.com/brandon1024/find/issues) to help us find and fix this. Be sure to check out our [guidelines](https://github.com/brandon1024/find/blob/master/CONTRIBUTING.md#reporting-an-issue) on creating issues before you start.
+
+## Q: The extension does not seem to work when viewing a PDF.
+Unfortunately, find+ is not able to search a PDF. The PDF viewer in Google Chrome is quite sophisticated; unlike webpages and XML documents, PDF documents are not represented in HTML and are therefore cannot be parsed in the same way. We do not anticipate this becoming a feature in the future, so we recommend using the native `CTRL-F` instead.
 
 ## Q: I like being able to use `CTRL-F` to search something. Are there shortcuts for find+?
 Yes, find+ has a number of useful keyboard shortcuts. Below is a list of all supported keyboard shortcuts:
