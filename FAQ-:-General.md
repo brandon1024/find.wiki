@@ -5,6 +5,7 @@
 - Q: [I see a specific word on the page, but searching does not highlight it.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-see-a-specific-word-on-the-page-but-searching-does-not-highlight-it)
 - Q: [I like being able to use `CTRL-F` to search something. Are there shortcuts for find+?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-like-being-able-to-use-ctrl-f-to-search-something-are-there-shortcuts-for-find)
 - Q: [Does find+ modify the website source code in any way?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-does-find-modify-the-website-source-code-in-any-way)
+- Q: [Is the extension compatible with browsers other than Chrome?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-does-find-modify-the-website-source-code-in-any-way)
 
 ## Q: What is a regular expression?
 A regular expression (often called regex, regexp or simply, pattern) is a sequence of special characters and symbols often used to search and replace certain _patterns_ in text. It allows you to be very specific or very general about what you are looking for in a piece of text. Regular expressions are formed using a combination of a set of special metacharacters and regular characters. Characters used in a regular expression are interpreted differently depending on their context.
@@ -64,3 +65,6 @@ In short, yes. Our extension does in fact modify the source code of the webpage.
 It is possible under certain circumstances for some of our markup to remain in the webpage. This might occur in dynamic webpages, where our markup is modified by the website preventing us to reference it when closing the extension. In this case, reloading the webpage will restore it.
 
 Our modifications to the webpage's source code are limited to only adding inline `span` elements to wrap pieces of text. In no situation is code injected into the webpage that could potentially modify the structure of the webpage, change styles, or programmatically click links or buttons.
+
+## Q: Is find+ compatible with browsers other than Google Chrome?
+At the moment, no. The find+ extension is only available for Google Chrome. However, support for other browsers is coming ([pull request](https://github.com/brandon1024/find/pull/85) is in review!). We hope to be able to support Firefox, Opera, and possibly Safari.
