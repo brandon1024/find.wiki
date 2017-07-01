@@ -17,6 +17,9 @@ Let's assume you're a software developer working for NASA. The codebase you are 
 With this, you are able to seek through each synchrotron test that either failed or errored. Neat!
 
 ## How does it work?
+When a web page is loaded and the extension popup is shown, the extension automatically parses through the web page source markup and builds a representation of all the text visible on the page. When you enter text in the popup search field, this representation is used to build what we call an occurrence map, representing all groups of text in the page that contain the pattern specified. The occurrence map also holds references to nodes (pieces of text) in the web page source so that it can then use sophisticated highlighter algorithm to wrap the occurrences of the pattern in the web page.
+
+When the extension closes, the web page source markup is restored by removing all the markup the extension injected.
 
 ## Why?
 There are a number of chrome extensions currently available in the chrome extension store that advertise the ability of searching a web page using a regular expression. We have found that these tools either work partially, or simply do not work at all. This project is our attempt to fix that. Our goal is simple: a robust tool that users can count on.
