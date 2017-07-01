@@ -3,7 +3,7 @@
 - Q: [How can I install the extension?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-how-can-i-install-the-extension)
 - Q: [The extension keeps closing whenever I use the page scrollbars or click anything on the page.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-the-extension-keeps-closing-whenever-i-use-the-page-scrollbars-or-click-anything-on-the-page)
 - Q: [I see a specific word on the page, but searching does not highlight it.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-see-a-specific-word-on-the-page-but-searching-does-not-highlight-it)
-- Q: [The extension does not seem to work when viewing a PDF.]()
+- Q: [The extension does not seem to work when viewing a PDF.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-the-extension-does-not-seem-to-work-when-viewing-a-pdf)
 - Q: [I like being able to use `CTRL-F` to search something. Are there shortcuts for find+?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-like-being-able-to-use-ctrl-f-to-search-something-are-there-shortcuts-for-find)
 - Q: [Does find+ modify the website source code in any way?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-does-find-modify-the-website-source-code-in-any-way)
 - Q: [Is find+ compatible with browsers other than Google Chrome?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-compatible-with-browsers-other-than-google-chrome)
