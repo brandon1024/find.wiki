@@ -1,6 +1,49 @@
 ## Release History:
-- [1.1.0-pre-alpha](https://github.com/brandon1024/find/wiki/Release-History#release-version-110-pre-alpha)
+- [1.2.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-121-beta-public)
 - [1.2.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-120-beta-public)
+- [1.1.0-pre-alpha](https://github.com/brandon1024/find/wiki/Release-History#release-version-110-pre-alpha)
+
+## Release Version 1.2.1-beta (public):
+### Overview
+This is a minor update to the first public release of the extension. It will be deployed to the Chrome Web Store. The extension has been well tested, and no issues have been found.
+
+### Release Information:
+Release: Release Version 1.2.1-beta<br/>
+Code Name: Tesseract<br/>
+Release Date: 08/31/2017<br/>
+Contributors: Brandon Richardson (Brandon1024), Michael Walz (MichaelWalz11)<br/>
+
+### Issues Addressed:
+#### Improvements:
+- #89 Chrome Web Store 'Runs Offline' Flag
+- #91 Update README
+
+## Release Version 1.2.0-beta (public):
+### Overview
+This is the first public release of the extension. It will be deployed to the Chrome Web Store. The extension has been well tested, and no issues have been found.
+
+### Release Information:
+Release: Release Version 1.2.0-beta<br/>
+Code Name: Tesseract<br/>
+Release Date: 08/11/2017<br/>
+Contributors: Brandon Richardson (Brandon1024), Michael Walz (MichaelWalz11)<br/>
+
+### Issues Addressed:
+#### Features:
+- #81 Autosearch Feature
+
+#### Improvements:
+- #68 Use Native Page Scrolling to Fix Scrolling Issues
+- #74 Updated README
+- #78 jQuery Performance Improvement
+
+#### Bug Fixes:
+- #69 Search Text Only Visible on Page
+- #70 HTML Entity Decoding
+- #72 Webpage Restoration Fix
+- #73 HOTIFX: Entity Handler Case Sensitivity Fix
+- #76 Performance Improvements and Bug Fixes
+- #80 Scrolling to Text in Footer Fix
 
 ## Release Version 1.1.0-pre-alpha
 ### Overview
@@ -42,30 +85,3 @@ Contributors: Brandon Richardson (Brandon1024), Michael Walz (MichaelWalz11)<br/
 - #27 Added reference to /resources folder
 - #29 Revert Proper Button Images
 - #52 HOTFIX: Remove Introhive From Screenshot
-
-## Release Version 1.2.0-beta (public):
-### Overview
-This is the first public release of the extension. It will be deployed to the Chrome Web Store. The extension has been well tested, and no issues have been found.
-
-### Release Information:
-Release: Release Version 1.2.0-beta<br/>
-Code Name: Tesseract<br/>
-Release Date: 08/11/2017<br/>
-Contributors: Brandon Richardson (Brandon1024), Michael Walz (MichaelWalz11)<br/>
-
-### Issues Addressed:
-#### Features:
-- #81 Autosearch Feature
-
-#### Improvements:
-- #68 Use Native Page Scrolling to Fix Scrolling Issues
-- #74 Updated README
-- #78 jQuery Performance Improvement
-
-#### Bug Fixes:
-- #69 Search Text Only Visible on Page
-- #70 HTML Entity Decoding
-- #72 Webpage Restoration Fix
-- #73 HOTIFX: Entity Handler Case Sensitivity Fix
-- #76 Performance Improvements and Bug Fixes
-- #80 Scrolling to Text in Footer Fix
