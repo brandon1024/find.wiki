@@ -16,7 +16,9 @@ For instance, the regular expression `hello?` does not look for the exact substr
 For an exhaustive list of all metacharacters supported by the find+ extension, refer to the [MDN Javascript Regular Expressions article](https://developer.mozilla.org/en/docs/Web/JavaScript/Guide/Regular_Expressions).
 
 ## Q: How can I install the extension?
-The **{find+}** Chrome extension is still under development and thus not available through the Chrome Web Store at this time. Release to the Chrome Web Store will arrive before long, and in the meantime you can install the extension by using Developer Mode under the Chrome extension settings. These steps will help you get started.
+The **{find+}** Chrome extension has recently transitioned to public beta and has become available in the [Chrome Web Store](https://chrome.google.com/webstore/category/extensions). You can install the extension [here](https://chrome.google.com/webstore/detail/find%2B/fddffkdncgkkdjobemgbpojjeffmmofb).
+
+Feeling bold? You can also install the extension by using Developer Mode under the Chrome extension settings. These steps will help you get started.
 
 Before you begin, ensure that you install the extension from the `master` branch. All other branches are under active development, which may not be stable.
 
