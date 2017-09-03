@@ -1,7 +1,26 @@
 ## Release History:
+- [1.2.2-beta](https://github.com/brandon1024/find/wiki/Release-History/_edit#release-version-122-beta-public)
 - [1.2.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-121-beta-public)
 - [1.2.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-120-beta-public)
 - [1.1.0-pre-alpha](https://github.com/brandon1024/find/wiki/Release-History#release-version-110-pre-alpha)
+
+## Release Version 1.2.2-beta (public):
+### Overview
+This is a minor update to the address a few bugs found in the initial release that were missed.
+
+### Release Information:
+Release: Release Version 1.2.2-beta<br/>
+Code Name: Tesseract<br/>
+Release Date: 09/03/2017<br/>
+Contributors: Brandon Richardson (Brandon1024), Michael Walz (MichaelWalz11)<br/>
+
+### Issues Addressed:
+#### Improvements:
+- #96 Display Info Message In chrome:// and Web Store
+
+#### Bug Fixes:
+- #98 Exclude Style Element from Search
+- #99 Subsequent Occurrences of Regex Improperly Highlighted
 
 ## Release Version 1.2.1-beta (public):
 ### Overview
