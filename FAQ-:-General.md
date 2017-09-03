@@ -7,6 +7,7 @@
 - Q: [I like being able to use `CTRL-F` to search something. Are there shortcuts for find+?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-like-being-able-to-use-ctrl-f-to-search-something-are-there-shortcuts-for-find)
 - Q: [Does find+ modify the website source code in any way?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-does-find-modify-the-website-source-code-in-any-way)
 - Q: [Is find+ compatible with browsers other than Google Chrome?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-compatible-with-browsers-other-than-google-chrome)
+- Q: [Is find+ safe to use in incognito mode?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-safe-to-use-in-incognito-mode)
 
 ## Q: What is a regular expression?
 A regular expression (often called regex, regexp or simply, pattern) is a sequence of special characters and symbols often used to search and replace certain _patterns_ in text. It allows you to be very specific or very general about what you are looking for in a piece of text. Regular expressions are formed using a combination of a set of special metacharacters and regular characters. Characters used in a regular expression are interpreted differently depending on their context.
@@ -73,4 +74,13 @@ It is possible under certain circumstances for some of our markup to remain in t
 Our modifications to the webpage's source code are limited to only adding inline `span` elements to wrap pieces of text. In no situation is code injected into the webpage that could potentially modify the structure of the webpage, change styles, or programmatically click links or buttons.
 
 ## Q: Is find+ compatible with browsers other than Google Chrome?
-At the moment, no. The find+ extension is only available for Google Chrome. However, support for other browsers is coming ([pull request](https://github.com/brandon1024/find/pull/85) is in review!). We hope to be able to support Firefox, Opera, and possibly Safari.
+At the moment, no. The find+ extension is only available for Google Chrome. However, support for other browsers is coming. We hope to be able to support Firefox, Opera, and possibly Safari.
+
+## Q: Is find+ safe to use in incognito mode?
+Yes, find+ is completely safe and does not compromise your security when used in incognito mode. Although the browser does display the warning below when the `Allow in incognito` box is selected, find+ does not track your browsing history. 
+
+```
+Warning: Google Chrome cannot prevent extensions from recording your browsing history. To disable this extension in incognito mode, unselect this option.
+```
+
+However, the extension does store locally the last expression entered in the extension search field. To overwrite this, you can simply enter any string into the extension search field and close the extension.
