@@ -1,3 +1,5 @@
+## Preface
+
 ## Contents:
 - [Preface]()
 - [The Repository]()
@@ -7,8 +9,6 @@
 - [Reviewing a Pull Request]()
 - [Code Style and Convention]()
 - [Documentation]()
-
-## Preface
 
 ## The Repository
 
