@@ -9,9 +9,9 @@ The following document is a complete overview of the find+ internal API.
 
 ## Scripts
 ```
-`popup.js` <--> `backend.js` <---> `content.js`
+`popup.js` <--> `backend.js` <-o-> `content.js`
                                |
-                               -->`highlighter.js`
+                               o-->`highlighter.js`
 ```
 
 **popup.js**: This is essentially the `controller` of our extension. It acts as the single body that deals with handling button click events, input change events, displaying the index in the popup, etc. No business logic should exist here. It exists only to pass and receive data from the background script.
