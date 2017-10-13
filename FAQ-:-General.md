@@ -58,7 +58,7 @@ Yes, find+ has a number of useful keyboard shortcuts. Below is a list of all sup
 | CTRL-SHIFT-F      | Open the extension popup and select text in the search-field            |
 | ENTER             | Advance to the next occurrence of the regular expression in the page    |
 | SHIFT-ENTER       | Return to the previous occurrence of the regular expression in the page |
-| CTRL-ENTER        | Close the extension popup                                               |
+| CTRL-ENTER or ESC | Close the extension popup                                               |
 
 If you would like to use `CTRL-F` instead to replace the native find-in-page tool entirely, you may also change the keyboard shortcut used to open the extension by following these steps:
 1. Navigate to the `Extensions` settings page in Chrome. Do this easily by typing `chrome://extensions/` in the URL navigation bar.
