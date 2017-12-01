@@ -29,9 +29,5 @@ There are a number of chrome extensions currently available in the chrome extens
 |-------------|:--------------------|
 | [<img src="https://avatars3.githubusercontent.com/u/22732449?v=3&s=460" width="128"/>](https://github.com/brandon1024) | My name is Brandon Richardson. I am a software engineering student studying at the University of New Brunswick in Fredericton.<br/>From the time I starting coding in high school, I have developed an admiration for challenges and reward of developing robust and secure software. As someone passionate with mathematics, modeling and solving complicated problems with a blob of code really fascinates me. I have taken an interest in software architecture design, information security, and software performance.<br/><br/><sup>`Preferred languages and tools: Java, Javascript, Ruby (on Rails), C, PostgreSQL`</sup>|
 
-| &nbsp;<sub>MichaelWalz11</sub>&nbsp; | <sub>About Me</sub> |
-|---------------|:--------------------|
-| [<img src="https://avatars2.githubusercontent.com/u/27076448?v=3&s=460" width="128"/>](https://github.com/MikeWalz11) | |
-
 ## Where are the pop-tarts?
 Wouldn't you like to know? <img src="http://www.hrwiki.org/w/images/1/18/Poptart.PNG" width="20"/>
