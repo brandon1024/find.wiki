@@ -1,6 +1,6 @@
 ## Release History:
 - [1.3.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-130-beta-public)
-- [1.2.2-beta](https://github.com/brandon1024/find/wiki/Release-History/#release-version-123-beta-public)
+- [1.2.3-beta](https://github.com/brandon1024/find/wiki/Release-History/#release-version-123-beta-public)
 - [1.2.2-beta](https://github.com/brandon1024/find/wiki/Release-History/#release-version-122-beta-public)
 - [1.2.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-121-beta-public)
 - [1.2.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-120-beta-public)
