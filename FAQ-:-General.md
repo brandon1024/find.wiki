@@ -1,6 +1,7 @@
 ## Contents
 - Q: [What is a regular expression?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-what-is-a-regular-expression)
-- Q: [How can I install the extension?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-how-can-i-install-the-extension)
+- Q: [How can I install the extension in Chrome?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-how-can-i-install-the-extension-in-chrome)
+- Q: [How can I install the extension in Firefox?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-how-can-i-install-the-extension-in-firefox)
 - Q: [The extension keeps closing whenever I use the page scrollbars or click anything on the page.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-the-extension-keeps-closing-whenever-i-use-the-page-scrollbars-or-click-anything-on-the-page)
 - Q: [I see a specific word on the page, but searching does not highlight it.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-see-a-specific-word-on-the-page-but-searching-does-not-highlight-it)
 - Q: [The extension does not seem to work when viewing a PDF.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-the-extension-does-not-seem-to-work-when-viewing-a-pdf)
@@ -16,10 +17,10 @@ For instance, the regular expression `hello?` does not look for the exact substr
 
 For an exhaustive list of all metacharacters supported by the find+ extension, refer to the [MDN Javascript Regular Expressions article](https://developer.mozilla.org/en/docs/Web/JavaScript/Guide/Regular_Expressions).
 
-## Q: How can I install the extension?
+## Q: How can I install the extension in Chrome?
 The **{find+}** Chrome extension has recently transitioned to public beta and has become available in the [Chrome Web Store](https://chrome.google.com/webstore/category/extensions). You can install the extension [here](https://chrome.google.com/webstore/detail/find%2B/fddffkdncgkkdjobemgbpojjeffmmofb).
 
-Feeling bold? You can also install the extension by using Developer Mode under the Chrome extension settings. These steps will help you get started.
+Ready for extension development? You can also install the extension by using Developer Mode under the Chrome extension settings. These steps will help you get started.
 
 Before you begin, ensure that you install the extension from the `master` branch. All other branches are under active development, which may not be stable.
 
@@ -34,6 +35,11 @@ git clone <clone link from clipboard>
 Otherwise, you can click `Download ZIP` and extract the source files to a location on your computer. Ensure you are viewing the `master` branch.
 
 To install the extension in Chrome, navigate to the Settings page in Chrome and click `Extensions` on the left. Enabling Developer Mode will show a button to `Load Unpacked Extension`, which you can use to navigate to the parent folder of the extension.
+
+## Q: How can I install the extension in Firefox?
+This extension is now compatible with Mozilla Firefox. You can install the extension [here](https://addons.mozilla.org/en-US/firefox/addon/brandon1024-find/).
+
+<sup>Note: Although the extension is supported in Firefox, the extension was designed to be used in Chrome. As such, the user interface in Firefox is not as polished and refined. For the best user experience, use this extension in Chrome.</sup>
 
 ## Q: The extension keeps closing whenever I use the page scrollbars or click anything on the page.
 This is unfortunately a limitation across all chrome extensions. Clicking or selecting anything outside of the extension popup will close the extension. This is a user interface decision made by the Chrome developers. You can read more on this topic [here](https://developer.chrome.com/extensions/faq#faq-persist-popups) or [this Stack Overflow thread](http://stackoverflow.com/a/4148839).
