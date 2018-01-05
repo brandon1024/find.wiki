@@ -1,5 +1,6 @@
 ## Release History:
 - [1.3.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-130-beta-public)
+- [1.2.2-beta](https://github.com/brandon1024/find/wiki/Release-History/#release-version-123-beta-public)
 - [1.2.2-beta](https://github.com/brandon1024/find/wiki/Release-History/#release-version-122-beta-public)
 - [1.2.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-121-beta-public)
 - [1.2.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-120-beta-public)
@@ -26,6 +27,31 @@ Contributors: Brandon Richardson (Brandon1024)<br/>
 #### Bug Fixes:
 - #125 Remove Search Field Autocomplete
   
+## Release Version 1.2.3-beta (public):
+### Overview
+This is a minor update to the address a few bugs found in the initial release that were missed.
+
+### Release Information:
+Release: Release Version 1.2.3-beta<br/>
+Code Name: Tesseract<br/>
+Release Date: 10/08/2017<br/>
+Contributors: Brandon Richardson (Brandon1024), Michael Walz (MichaelWalz11)<br/>
+
+### Issues Addressed:
+Release v1.2.3-beta (public):
+#### Features:
+- #109 Regex Error Icon/Notification
+
+#### Improvements:
+- #106 Update jQuery from 3.2.0 to 3.2.1
+- #110 Usability Inconsistency with Native Tool
+- #115 Clicking Popup Body Requests Focus From Search Field
+- #116 Allow Extension in chrome://newtab/
+
+#### Bug Fixes:
+- #117 Exception Thrown After Install
+- #119 Inject Content Scripts on Install
+
 ## Release Version 1.2.2-beta (public):
 ### Overview
 This is a minor update to the address a few bugs found in the initial release that were missed.
