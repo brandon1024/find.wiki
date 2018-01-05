@@ -60,7 +60,7 @@ Yes, find+ has a number of useful keyboard shortcuts. Below is a list of all sup
 | SHIFT-ENTER       | Return to the previous occurrence of the regular expression in the page |
 | CTRL-ENTER or ESC | Close the extension popup                                               |
 
-If you would like to use `CTRL-F` instead to replace the native find-in-page tool entirely, you may also change the keyboard shortcut used to open the extension by following these steps:
+To enable keyboard shortcuts, or if you would like to use `CTRL-F` instead to replace the native find-in-page tool entirely, you can change the keyboard shortcut used to open the extension by following these steps:
 1. Navigate to the `Extensions` settings page in Chrome. Do this easily by typing `chrome://extensions/` in the URL navigation bar.
 2. In the bottom right of the extensions list, click `Keyboard shortcuts`. This will make appear a dialog where you can modify the shortcuts for your installed extensions.
 3. Locate the shortcut settings for find+. Click the input field located to the right of the label `Activate the extension`.
