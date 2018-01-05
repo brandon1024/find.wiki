@@ -1,9 +1,31 @@
 ## Release History:
+- [1.3.0-beta](https://github.com/brandon1024/find/wiki/Release-History/_edit#release-version-130-beta-public)
 - [1.2.2-beta](https://github.com/brandon1024/find/wiki/Release-History/_edit#release-version-122-beta-public)
 - [1.2.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-121-beta-public)
 - [1.2.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-120-beta-public)
 - [1.1.0-pre-alpha](https://github.com/brandon1024/find/wiki/Release-History#release-version-110-pre-alpha)
 
+## Release Version 1.3.0-beta (public):
+### Overview
+This is a milestone release. It allows the extension to be installed in Firefox, and includes an options pane.
+
+### Release Information:
+Release: Release Version 1.3.0-beta<br/>
+Code Name: Hyperplane<br/>
+Release Date: 01/05/2018<br/>
+Contributors: Brandon Richardson (Brandon1024)<br/>
+
+### Issues Addressed:
+#### Features:
+- #129 Port Extension to Firefox
+- #132 Options Pane
+
+#### Improvements:
+- #130 Show Message for URLs Ending with .PDF
+
+#### Bug Fixes:
+- #125 Remove Search Field Autocomplete
+  
 ## Release Version 1.2.2-beta (public):
 ### Overview
 This is a minor update to the address a few bugs found in the initial release that were missed.
