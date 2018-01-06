@@ -14,11 +14,10 @@ This is a minor update to the address a few bugs found in the initial release th
 ### Release Information:
 Release: Release Version 1.3.1-beta<br/>
 Code Name: Hyperplane<br/>
-Release Date: 01/05/2018<br/>
+Release Date: 01/06/2018<br/>
 Contributors: Brandon Richardson (Brandon1024)<br/>
 
 ### Issues Addressed:
-Release v1.3.0-beta (public):
 #### Features:
 - #142 Offline File Search Error Message
 
