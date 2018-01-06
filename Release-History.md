@@ -12,10 +12,10 @@
 This is a minor update to the address a few bugs found in the initial release that were missed.
 
 ### Release Information:
-Release: Release Version 1.3.1-beta<br/>
-Code Name: Hyperplane<br/>
-Release Date: 01/06/2018<br/>
-Contributors: Brandon Richardson (Brandon1024)<br/>
+Release: Release Version 1.3.1-beta
+Code Name: Hyperplane
+Release Date: 01/06/2018
+Contributors: Brandon Richardson (Brandon1024)
 
 ### Issues Addressed:
 #### Features:
