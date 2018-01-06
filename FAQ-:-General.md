@@ -8,7 +8,9 @@
 - Q: [I like being able to use `CTRL-F` to search something. Are there shortcuts for find+?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-like-being-able-to-use-ctrl-f-to-search-something-are-there-shortcuts-for-find)
 - Q: [Does find+ modify the website source code in any way?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-does-find-modify-the-website-source-code-in-any-way)
 - Q: [Is find+ compatible with browsers other than Google Chrome?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-compatible-with-browsers-other-than-google-chrome)
+- Q: [The extension icon is not showing up in Incognito Mode.](https://github.com/brandon1024/find/wiki/FAQ-%3A-General/#q-the-extension-icon-is-not-showing-up-in-incognito-mode)
 - Q: [Is find+ safe to use in incognito mode?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-safe-to-use-in-incognito-mode)
+- Q: [The extension doesn't seem to work in offline files.](https://github.com/brandon1024/find/wiki/FAQ-%3A-General/#q-the-extension-doesnt-seem-to-work-in-offline-files)
 
 ## Q: What is a regular expression?
 A regular expression (often called regex, regexp or simply, pattern) is a sequence of special characters and symbols often used to search and replace certain _patterns_ in text. It allows you to be very specific or very general about what you are looking for in a piece of text. Regular expressions are formed using a combination of a set of special metacharacters and regular characters. Characters used in a regular expression are interpreted differently depending on their context.
@@ -80,6 +82,11 @@ Our modifications to the webpage's source code are limited to only adding inline
 ## Q: Is find+ compatible with browsers other than Google Chrome?
 At the moment, no. The find+ extension is only available for Google Chrome. However, support for other browsers is coming. We hope to be able to support Firefox, Opera, and possibly Safari.
 
+## Q: The extension icon is not showing up in Incognito Mode.
+If the extension doesn't seem to be available in Incognito mode, follow these steps:
+- 1. Navigate to `chrome://extensions`
+- 2. Locate the checkbox `Allow in Incognito` under the {find+} extension.
+
 ## Q: Is find+ safe to use in incognito mode?
 Yes, find+ is completely safe and does not compromise your security when used in incognito mode. Although the browser does display the warning below when the `Allow in incognito` box is selected, find+ does not track your browsing history. 
 
@@ -88,3 +95,10 @@ Warning: Google Chrome cannot prevent extensions from recording your browsing hi
 ```
 
 However, the extension does store locally the last expression entered in the extension search field. To overwrite this, you can simply enter any string into the extension search field and close the extension.
+
+## Q: The extension doesn't seem to work in offline files.
+If the extension won't highlight keywords in an offline HTML or text document, follow these steps:
+- 1. Navigate to `chrome://extensions`
+- 2. Locate the checkbox `Allow access to file URLs` under the {find+} extension.
+
+The extension should now work as expected. If this doesn't fix the issue, try to reinstall the extension. If the issue persists, [log an issue](https://github.com/brandon1024/find/issues/new).
