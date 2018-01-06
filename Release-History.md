@@ -1,10 +1,32 @@
 ## Release History:
+- [1.3.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-131-beta-public)
 - [1.3.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-130-beta-public)
 - [1.2.3-beta](https://github.com/brandon1024/find/wiki/Release-History/#release-version-123-beta-public)
 - [1.2.2-beta](https://github.com/brandon1024/find/wiki/Release-History/#release-version-122-beta-public)
 - [1.2.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-121-beta-public)
 - [1.2.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-120-beta-public)
 - [1.1.0-pre-alpha](https://github.com/brandon1024/find/wiki/Release-History#release-version-110-pre-alpha)
+
+## Release Version 1.3.1-beta (public):
+### Overview
+This is a minor update to the address a few bugs found in the initial release that were missed.
+
+### Release Information:
+Release: Release Version 1.3.1-beta<br/>
+Code Name: Hyperplane<br/>
+Release Date: 01/05/2018<br/>
+Contributors: Brandon Richardson (Brandon1024)<br/>
+
+### Issues Addressed:
+Release v1.3.0-beta (public):
+#### Features:
+- #142 Offline File Search Error Message
+
+#### Improvements:
+- #141 README and Manifests Updates
+
+#### Bug Fixes:
+- #143 Options Bug Fixes
 
 ## Release Version 1.3.0-beta (public):
 ### Overview
