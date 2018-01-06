@@ -1,3 +1,5 @@
+## NOTICE: THIS PAGE IS INCOMPLETE.
+
 ## Preface
 Deployment of the extension is an important part of our development cycle. This page outlines all the important steps and considerations to take when deploying the extension to the public.
 
