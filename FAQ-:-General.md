@@ -8,6 +8,7 @@
 - Q: [I like being able to use `CTRL-F` to search something. Are there shortcuts for find+?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-like-being-able-to-use-ctrl-f-to-search-something-are-there-shortcuts-for-find)
 - Q: [Does find+ modify the website source code in any way?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-does-find-modify-the-website-source-code-in-any-way)
 - Q: [Is find+ compatible with browsers other than Google Chrome?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-compatible-with-browsers-other-than-google-chrome)
+- Q: [A red exclamation icon is appearing in the search field. What does this mean?](https://github.com/brandon1024/find/wiki/FAQ-%3A-General#q-a-red-exclamation-icon-is-appearing-in-the-search-field-what-does-this-mean)
 - Q: [The extension icon is not showing up in Incognito Mode.](https://github.com/brandon1024/find/wiki/FAQ-%3A-General/#q-the-extension-icon-is-not-showing-up-in-incognito-mode)
 - Q: [Is find+ safe to use in incognito mode?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-safe-to-use-in-incognito-mode)
 - Q: [The extension doesn't seem to work in offline files.](https://github.com/brandon1024/find/wiki/FAQ-%3A-General/#q-the-extension-doesnt-seem-to-work-in-offline-files)
@@ -81,6 +82,13 @@ Our modifications to the webpage's source code are limited to only adding inline
 
 ## Q: Is find+ compatible with browsers other than Google Chrome?
 At the moment, no. The find+ extension is only available for Google Chrome. However, support for other browsers is coming. We hope to be able to support Firefox, Opera, and possibly Safari.
+
+## Q: A red exclamation icon is appearing in the search field. What does this mean?
+A red triangle exclamation icon appears in the search field could mean one of two things:
+- either the regular expression you entered is malformed, i.e. it cannot be parsed into a Regexp object, or
+- there was an internal error.
+
+To get more information, you can hover over the icon to get more information.
 
 ## Q: The extension icon is not showing up in Incognito Mode.
 If the extension doesn't seem to be available in Incognito mode, follow these steps:
