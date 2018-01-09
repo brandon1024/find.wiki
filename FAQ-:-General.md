@@ -81,7 +81,7 @@ It is possible under certain circumstances for some of our markup to remain in t
 Our modifications to the webpage's source code are limited to only adding inline `span` elements to wrap pieces of text. In no situation is code injected into the webpage that could potentially modify the structure of the webpage, change styles, or programmatically click links or buttons.
 
 ## Q: Is find+ compatible with browsers other than Google Chrome?
-At the moment, the find+ extension is only available for Google Chrome, with limited Mozilla Firefox support. However, support for other browsers is coming. We hope to be able to support Opera, and possibly Safari in the future.
+At the moment, the find+ extension is only available for [Google Chrome](https://chrome.google.com/webstore/detail/find%20-regex-find-in-page/fddffkdncgkkdjobemgbpojjeffmmofb), with limited [Mozilla Firefox](https://addons.mozilla.org/en-US/firefox/addon/brandon1024-find/) support. However, support for other browsers is coming. We hope to be able to support Opera, and possibly Safari in the future.
 
 ## Q: A red exclamation icon is appearing in the search field. What does this mean?
 A red triangle exclamation icon appears in the search field could mean one of two things:
