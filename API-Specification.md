@@ -158,13 +158,38 @@ To highlight `some text that`, we need to wrap the next nodes (or portions of te
 
 When highlighting matches of a regular expression, we will need to do the following:
 - Create two static identifiers. One will be for yellow highlights, one will be for orange highlights.
-- Inject CSS into the web page, with two styles. One style for the yellow highlight identifier class, and the other for the orange highlight UUID class.
-- Build a set of objects that will be used to match the regex against text spread over multiple nodes using text group UUIDs.
+- Inject CSS into the web page, with two class styles. One style for the yellow highlight class, and the other for the orange highlight class.
+- Build a set of objects that will be used to match the regex against text spread over multiple nodes using text group UUIDs. This constitutes the `occurrenceMap` and any other data needed such as the regex literal or highlight options.
 - Following the rules of whitespaces (see below), attempt to match the regex to the text nodes.
-- For every match, wrap the matched text with an inline `<span>`. Assign to the class attribute the static identifier for yellow highlights, and also an occurrence identifier. This identifier will have the format `find-ext-occr#`. This will be used to easily find occurrences later on.
-- To highlight a specific occurrence in a darker color, use the identifier class to find the current index and remove the orange highlight UUID. Then find the new index and add the orange highlight UUID.
+- For every match, wrap the matched text in a `<span>` element. Assign to the class attribute the static identifier for yellow highlights, and also an occurrence identifier. This identifier will have the format `find-ext-occr#`. This will be used to easily find occurrences later on.
+- To highlight a specific occurrence in a darker color, use the identifier class to find the current index and remove the orange highlight class. Then find the new index and add the orange highlight class.
 
 ## Rules
+### Text Boundary Rules
+A text boundary is the beginning and the end positions of a single block of text. Due to the nature of HTML inline elements, the text boundaries can extend over multiple text nodes, as seen in _Text Grouping_.
+
+For the most part, determining and tracking text node boundaries is pretty straightforward. In essence, text boundaries are determined by block elements. The purpose of block elements are to split up the document into chunks. They appear on a new line and take up the entire space of their parent element. As such, a text boundary occurs at the start or end of a new block. For example, consider a text node at an element depth of 3. If the node that precedes the text node is a block element, then the text node has a boundary at the opening of that element. In the example below, node boundaries are represented by the pipe `|` symbol.
+
+```
+...
+ <div>
+      |text node
+      |<div>
+           |block element
+      |</div>
+ </div>
+...
+```
+
+To track node boundaries when creating the DOM model object, it is necessary to keep a record of the previous tree node depth. In the above example, moving from a depth of 3 into a block element with a depth of 4 signals that a text boundary has been reached. The depth is also needed to track a decrease in node depth. The TreeWalker is implemented such that closing element tags are not returned, making it difficult to track node boundaries on closing block elements. In the previous example, a boundary exists between the text `block element` and the next closing `</div>` tag, but the closing tag is never returned from the TreeWalker. Therefore, not only is it necessary to track the previous node depth, but it is also necessary to track the depths of all ancestor block elements. This is done in the form of a stack.
+
+The `<br/>` element is special case, because it is considered an inline level element even though it behaves like a block level element. This extension treats the `<br/>` element as a block element.
+
+### Filtered Node Rules
+A small subset of elements should not be considered at all when building the DOM model object. Currently there are three elements appearing in a document body that are skipped by the TreeWalker: `noscript`, `script`, and `style`. These elements are filtered using a filter function.
+
+Furthermore, some elements are styled such that they are not visible in the web page. These elements, and their children, should not be considered when creating the DOM model object, because any highlights added to text nodes within these hidden elements will not be made visible to the user.
+
 ### Whitespace Rules
 Whitespace appears everywhere in the DOM. Text nodes that contain only whitespace and carriage return characters--used for formatting the raw html source--exist everywhere, making it difficult filter out whitespace that is visible on the page.
 
