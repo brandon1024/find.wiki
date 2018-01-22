@@ -12,6 +12,7 @@
 - Q: [The extension icon is not showing up in Incognito Mode.](https://github.com/brandon1024/find/wiki/FAQ-%3A-General/#q-the-extension-icon-is-not-showing-up-in-incognito-mode)
 - Q: [Is find+ safe to use in incognito mode?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-safe-to-use-in-incognito-mode)
 - Q: [The extension doesn't seem to work in offline files.](https://github.com/brandon1024/find/wiki/FAQ-%3A-General/#q-the-extension-doesnt-seem-to-work-in-offline-files)
+- Q: [Highlights aren't removed from the web page when the extension closes.](https://github.com/brandon1024/find/wiki/FAQ-%3A-General/#q-highlights-arent-removed-from-the-web-page-when-the-extension-closes)
 
 ## Q: What is a regular expression?
 A regular expression (often called regex, regexp or simply, pattern) is a sequence of special characters and symbols often used to search and replace certain _patterns_ in text. It allows you to be very specific or very general about what you are looking for in a piece of text. Regular expressions are formed using a combination of a set of special metacharacters and regular characters. Characters used in a regular expression are interpreted differently depending on their context.
@@ -120,3 +121,8 @@ If the extension won't highlight keywords in an offline HTML or text document, f
 - 2. Locate the checkbox `Allow access to file URLs` under the {find+} extension.
 
 The extension should now work as expected. If this doesn't fix the issue, try to reinstall the extension. If the issue persists, [log an issue](https://github.com/brandon1024/find/issues/new).
+
+## Q: Highlights aren't removed from the web page when the extension closes.
+If the highlights aren't removed from the web page when the extension closes, you might have the `Persistent Highlights` option enabled. To disable this feature, open the extension and press `CTRL-ALT-O` or `CTRL-OPTION-0` in macOS, and disable the `Persistent Highlights` option.
+
+If the issue persists, reload the web page and try again.
