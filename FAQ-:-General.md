@@ -123,6 +123,6 @@ If the extension won't highlight keywords in an offline HTML or text document, f
 The extension should now work as expected. If this doesn't fix the issue, try to reinstall the extension. If the issue persists, [log an issue](https://github.com/brandon1024/find/issues/new).
 
 ## Q: Highlights aren't removed from the web page when the extension closes.
-If the highlights aren't removed from the web page when the extension closes, you might have the `Persistent Highlights` option enabled. To disable this feature, open the extension and press `CTRL-ALT-O` or `CTRL-OPTION-0` in macOS, and disable the `Persistent Highlights` option.
+If the highlights aren't removed from the web page when the extension closes, you might have the `Persistent Highlights` option enabled. To disable this feature, open the extension and press `CTRL-ALT-O` or `CTRL-OPTION-O` in macOS, and disable the `Persistent Highlights` option.
 
 If the issue persists, reload the web page and try again.
