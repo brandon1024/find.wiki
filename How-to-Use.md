@@ -32,9 +32,8 @@ To close the extension:
 - Press `CTRL-ENTER` or `ESC`
 
 ### Information section
-[[/images/exclamation.svg]]
-[[/images/question.svg]]
-
+<img src="https://raw.githubusercontent.com/wiki/brandon1024/find/images/exclamation.png" width="128" height="128" align="right"/>
+<img src="https://raw.githubusercontent.com/wiki/brandon1024/find/images/question.png" width="128" height="128" align="right"/>
 The information section is located between the search field and the control buttons. Here, the current occurrence index and the total number of occurrences are shown.
 
 You may also see the following icons. They are used to provide additional information. Hovering over the icon will display a tooltip message. The red exlamation icon indicates some sort of error, while the question mark icon indicates a general notice.
