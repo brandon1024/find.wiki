@@ -32,8 +32,8 @@ To close the extension:
 - Press `CTRL-ENTER` or `ESC`
 
 ### Information section
-<img src="https://raw.githubusercontent.com/brandon1024/find/master/resources/exclamation.svg" width="128" height="128" align="right"/>
-<img src="https://raw.githubusercontent.com/brandon1024/find/master/resources/question-circle.svg" width="128" height="128" align="right"/>
+[[/images/exclamation.svg]]
+[[/images/question.svg]]
 
 The information section is located between the search field and the control buttons. Here, the current occurrence index and the total number of occurrences are shown.
 
