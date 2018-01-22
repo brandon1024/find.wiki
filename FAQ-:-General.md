@@ -66,14 +66,14 @@ To enable keyboard shortcuts, or if you would like to use `CTRL-F` instead to re
 3. Locate the shortcut settings for find+. Click the input field located to the right of the label `Activate the extension`.
 4. Press the combination of keys you would like to use to open the extension. Once complete, press `OK`.
 
-| Keyboard Shortcut | Action                                                                  |
-| :----------------- | :--------------------------------------------------------------------- |
-| CTRL-SHIFT-F      | Open the extension popup and select text in the search-field            |
-| ENTER             | Advance to the next occurrence of the regular expression in the page    |
-| SHIFT-ENTER       | Return to the previous occurrence of the regular expression in the page |
-| CTRL-ALT-O        | Expand or Collapse Options Pane                                         |
-| CTRL-ALT-R        | Expand or Collapse Replace Text Pane                                    |
-| CTRL-ENTER or ESC | Close the extension popup                                               |
+| Windows Shortcut  | macOS Shortcut    | Action                                                                 |
+| :---------------- | :---------------- | :--------------------------------------------------------------------- |
+| CTRL-SHIFT-F      | COMMAND-SHIFT-F   | Open the extension popup and select text in the search-field           |
+| ENTER             | ENTER             | Advance to the next occurrence of the regular expression in the page   |
+| SHIFT-ENTER       | SHIFT-ENTER       | Return to the previous occurrence of the regular expression in the page|
+| CTRL-ALT-O        | CTRL-OPTION-O     | Expand or Collapse Options Pane                                        |
+| CTRL-ALT-R        | CTRL-OPTION-R     | Expand or Collapse Replace Text Pane                                   |
+| CTRL-ENTER or ESC | CTRL-ENTER or ESC | Close the extension popup                                              |
 
 ## Q: Does find+ modify the website source code in any way?
 In short, yes. Our extension does in fact modify the source code of the webpage. We must do so in order to group text and highlight certain characters on the page. However, once the extension closes, all of our markup is removed and the webpage is restored to its original state. This is done by keeping a list of identifiers to each markup element we add, and unwrapping those elements on exit.
