@@ -30,7 +30,7 @@ Contributors: Brandon Richardson (Brandon1024)
 
 #### Bug Fixes:
 - #150 Exclude New Tab URL
-- #151 Treat <br/> as Block Element
+- #151 Treat `<br/>` as Block Element
 
 ## Release Version 1.3.1-beta (public):
 ### Overview
