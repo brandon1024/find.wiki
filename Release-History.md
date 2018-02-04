@@ -1,4 +1,5 @@
 ## Release History:
+- [1.4.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-140-beta-public)
 - [1.3.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-131-beta-public)
 - [1.3.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-130-beta-public)
 - [1.2.3-beta](https://github.com/brandon1024/find/wiki/Release-History/#release-version-123-beta-public)
@@ -6,6 +7,30 @@
 - [1.2.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-121-beta-public)
 - [1.2.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-120-beta-public)
 - [1.1.0-pre-alpha](https://github.com/brandon1024/find/wiki/Release-History#release-version-110-pre-alpha)
+
+## Release Version 1.4.0-beta (public):
+### Overview
+This is a milestone release. In this release, we enabled omnibox support and added replace-in-page functionality.
+
+### Release Information:
+Release: Release Version 1.4.0-beta
+Code Name: Prism
+Release Date: 02/04/2018
+Contributors: Brandon Richardson (Brandon1024)
+
+### Issues Addressed:
+#### Features:
+- #153 Replace Text Feature
+- #157 Tooltip on Install Update
+- #158 Persistent Highlight Feature
+- #164 Omnibox Support
+
+#### Improvements:
+- #167  Display Property Support
+
+#### Bug Fixes:
+- #150 Exclude New Tab URL
+- #151 Treat <br/> as Block Element
 
 ## Release Version 1.3.1-beta (public):
 ### Overview
