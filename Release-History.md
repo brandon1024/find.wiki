@@ -15,10 +15,10 @@
 This is a patch release. It addresses a bug that caused the highlight seek feature to fail.
 
 ### Release Information:
-Release: Release Version 1.4.2-beta
-Code Name: Prism
-Release Date: 02/27/2018
-Contributors: Brandon Richardson (Brandon1024)
+Release: Release Version 1.4.2-beta<br/>
+Code Name: Prism<br/>
+Release Date: 02/27/2018<br/>
+Contributors: Brandon Richardson (Brandon1024)<br/>
 
 ### Issues Addressed:
 #### Bug:
@@ -29,10 +29,10 @@ Contributors: Brandon Richardson (Brandon1024)
 This is a patch release. It features some minor bug fixes, tweaks, and performance improvements.
 
 ### Release Information:
-Release: Release Version 1.4.1-beta
-Code Name: Prism
-Release Date: 02/25/2018
-Contributors: Brandon Richardson (Brandon1024)
+Release: Release Version 1.4.1-beta<br/>
+Code Name: Prism<br/>
+Release Date: 02/25/2018<br/>
+Contributors: Brandon Richardson (Brandon1024)<br/>
 
 ### Issues Addressed:
 #### Improvements:
@@ -44,10 +44,10 @@ Contributors: Brandon Richardson (Brandon1024)
 This is a milestone release. In this release, we enabled omnibox support and added replace-in-page functionality.
 
 ### Release Information:
-Release: Release Version 1.4.0-beta
-Code Name: Prism
-Release Date: 02/04/2018
-Contributors: Brandon Richardson (Brandon1024)
+Release: Release Version 1.4.0-beta<br/>
+Code Name: Prism<br/>
+Release Date: 02/04/2018<br/>
+Contributors: Brandon Richardson (Brandon1024)<br/>
 
 ### Issues Addressed:
 #### Features:
