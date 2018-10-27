@@ -1,4 +1,5 @@
 ## Release History:
+- [1.4.4-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-144-beta-public)
 - [1.4.3-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-143-beta-public)
 - [1.4.2-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-142-beta-public)
 - [1.4.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-141-beta-public)
@@ -10,6 +11,33 @@
 - [1.2.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-121-beta-public)
 - [1.2.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-120-beta-public)
 - [1.1.0-pre-alpha](https://github.com/brandon1024/find/wiki/Release-History#release-version-110-pre-alpha)
+
+## Release Version 1.4.4-beta (public):
+### Overview
+This is a patch release. It addresses a couple of minor bugs and improvements.
+
+### Release Information:
+Release: Release Version 1.4.4-beta
+Code Name: Icosahedron
+Release Date: 10/27/2018
+Contributors: Brandon Richardson (Brandon1024)
+
+### Issues Addressed:
+#### Bug:
+- #202 Whitespace Issue Fix
+- #214 Search Field Focus Fix
+- #215 Content Script Autoinjection Bug Fix
+- #216 Prevent Search Field History Population in Incognito Mode
+
+#### Improvement:
+- #203 the keyboard settings moved to top left
+- #209 Migrate Code to ES6
+- #210 Updated Manifests to Use Control Instead of Command on macOS
+- #218 Extension Popup UI Improvements
+
+#### Feature:
+- #200 Support F3/SHIFT+F3 Shortcuts
+- #207 Fix Inconsistent Style Between Activate and Deactivate Extension
 
 ## Release Version 1.4.3-beta (public):
 ### Overview
