@@ -6,8 +6,7 @@ Git is a version control system that allows multiple developers to contribute to
 ## Contents:
 - [How Git Works](https://github.com/brandon1024/find/wiki/Git-Crash-Course#how-git-works)
 - [Installing Git on your Machine](https://github.com/brandon1024/find/wiki/Git-Crash-Course#installing-git-on-your-machine)
-- [Git Setup (Login)](https://github.com/brandon1024/find/wiki/Git-Crash-Course#git-setup-login)
-- [Cloning the Repository](https://github.com/brandon1024/find/wiki/Git-Crash-Course#cloning-the-repository)
+- [Git Setup](https://github.com/brandon1024/find/wiki/Git-Crash-Course#git-setup)
 - [Useful Git Commands](https://github.com/brandon1024/find/wiki/Git-Crash-Course#useful-git-commands)
 - [Git Faux Pas](https://github.com/brandon1024/find/wiki/Git-Crash-Course#git-faux-pas)
 
@@ -43,25 +42,34 @@ A Git repository is also split into four levels. Each level represents a state o
 So, evidently, moving changes from one workspace to another will involve passing from workspace1 > staging1 > local1 > remote > local2 > staging2 > workspace2. It is also important to note that all communication must pass through the remote repository. 
 
 ## Installing Git on your Machine
-If you're using UNIX, you're in luck! Git come pre-installed on macOS most distributions of Linux. Type `git --version` to check if you have Git installed.
+If you're using a unix-based operating system, you're in luck because Git come pre-installed on macOS most distributions of Linux. Type `git --version` to check if you have Git installed.
 
-Git does not come pre-installed on Windows (big surprise...), so you will need to install it. [Git Bash](https://git-for-windows.github.io/) is a great option; it emulates a UNIX shell environment so you don't need to use Windows commands. You can also download a version of Git [here](https://git-scm.com/download/win) that you can use in the Command Prompt. There are also graphical Git clients, a quick google search will show a number of them.
+Git does not come pre-installed on Windows so you will need to install it. [Git Bash](https://git-for-windows.github.io/) is a great option; it emulates a shell environment so you don't need to use Windows commands. You can also download a version of Git [here](https://git-scm.com/download/win) that you can use in the Command Prompt. There are also graphical Git clients, a quick google search will show a number of them.
 
-## Git Setup (Login)
+## Git Setup
 Let's get you setup to use Git. First, you need to identify yourself. When you first install Git, it's important to set your user name and email address because every commit uses this information. In the terminal:
 ```
 $ git config --global user.name "John Doe"
 $ git config --global user.email johndoe@example.com
 ```
 
-## Cloning the Repository
-If you have already set up your development environment through IntelliJ using the `Checkout From Version Control` option, then you can skip this section. Otherwise, you will need to clone the repository to your local machine. Fortunately, this is a very easy process.
+Next, you can check if you have already generated an SSH keypair by running the following in the terminal.
+```
+ls -la ~/.ssh
+```
 
-Open the terminal (or Git Bash if using Windows) and navigate to the folder `~/IdeaProjects/`. Now, run the following command: `git@github.com:brandon1024/find.git`.
+To generate a new SSH keypair, run the following and follow the prompts:
+```
+ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+```
 
-This should create a new child directory `Project`. Now navigate to the project folder. From here, you are able to run your git commands.
+Next, you can add the SSH key to your key-agent:
+```
+eval "$(ssh-agent -s)"
+ssh-add -K ~/.ssh/id_rsa
+```
 
-If the clone didn't work, try using the `Checkout From Version Control` option in IntelliJ.
+Next you will need to add your SSH public key to your GitHub account.
 
 ## Useful Git Commands
 #### git status
