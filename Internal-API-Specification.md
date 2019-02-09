@@ -1,3 +1,5 @@
+# NOTE: This page is currently being refreshed. Some content may be missing.
+
 ## Preface
 The following document is a complete overview of the find+ internal API.
 
