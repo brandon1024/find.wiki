@@ -1,19 +1,19 @@
 ## Contents
 - Q: [What is a regular expression?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-what-is-a-regular-expression)
-- Q: [How can I install the extension in Chrome?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-how-can-i-install-the-extension-in-chrome)
-- Q: [How can I install the extension in Firefox?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-how-can-i-install-the-extension-in-firefox)
+- Q: [How can I install the extension?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-how-can-i-install-the-extension)
 - Q: [The extension keeps closing whenever I use the page scrollbars or click anything on the page.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-the-extension-keeps-closing-whenever-i-use-the-page-scrollbars-or-click-anything-on-the-page)
 - Q: [I see a specific word on the page, but searching does not highlight it.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-see-a-specific-word-on-the-page-but-searching-does-not-highlight-it)
 - Q: [The extension does not seem to work when viewing a PDF.](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-the-extension-does-not-seem-to-work-when-viewing-a-pdf)
 - Q: [I like being able to use `CTRL-F` to search something. Are there shortcuts for find+?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-i-like-being-able-to-use-ctrl-f-to-search-something-are-there-shortcuts-for-find)
 - Q: [Does find+ modify the website source code in any way?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-does-find-modify-the-website-source-code-in-any-way)
-- Q: [Is find+ compatible with browsers other than Google Chrome?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-compatible-with-browsers-other-than-google-chrome)
+- Q: [Is find+ compatible with browsers other than Google Chrome and Mozilla Firefox?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-compatible-with-browsers-other-than-google-chrome-and-mozilla-firefox)
 - Q: [A red exclamation icon is appearing in the search field. What does this mean?](https://github.com/brandon1024/find/wiki/FAQ-%3A-General#q-a-red-exclamation-icon-is-appearing-in-the-search-field-what-does-this-mean)
 - Q: [The extension icon is not showing up in Incognito Mode.](https://github.com/brandon1024/find/wiki/FAQ-%3A-General/#q-the-extension-icon-is-not-showing-up-in-incognito-mode)
 - Q: [Is find+ safe to use in incognito mode?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-is-find-safe-to-use-in-incognito-mode)
 - Q: [The extension doesn't seem to work in offline files.](https://github.com/brandon1024/find/wiki/FAQ-%3A-General/#q-the-extension-doesnt-seem-to-work-in-offline-files)
 - Q: [Highlights aren't removed from the web page when the extension closes.](https://github.com/brandon1024/find/wiki/FAQ-%3A-General/#q-highlights-arent-removed-from-the-web-page-when-the-extension-closes)
 - Q: [Is the extension able to search a page that contains text inside an iFrame?](https://github.com/brandon1024/find/wiki/FAQ-%3A-General/#q-is-the-extension-able-to-search-a-page-that-contains-text-inside-an-iframe)
+- Q: [I'm interested in contributing to find+. Where do I start?](https://github.com/brandon1024/find/wiki/FAQ-:-General#q-im-interested-in-contributing-to-find-where-do-i-start)
 
 ## Q: What is a regular expression?
 A regular expression (often called regex, regexp or simply, pattern) is a sequence of special characters and symbols often used to search and replace certain _patterns_ in text. It allows you to be very specific or very general about what you are looking for in a piece of text. Regular expressions are formed using a combination of a set of special metacharacters and regular characters. Characters used in a regular expression are interpreted differently depending on their context.
