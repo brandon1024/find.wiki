@@ -3,7 +3,7 @@ The following document is a complete overview of the find+ internal API.
 
 ## Contents
 - [Architecture](https://github.com/brandon1024/find/wiki/API-Specification#architecture)
-- [Models](https://github.com/brandon1024/find/wiki/API-Specification#document-representation-and-occurrence-map)
+- [Document Representation and Occurrence Map](https://github.com/brandon1024/find/wiki/API-Specification#document-representation-and-occurrence-map)
 - [Rules](https://github.com/brandon1024/find/wiki/API-Specification#rules)
 
 ## Architecture
@@ -58,7 +58,7 @@ Elements may also use style that causes the element to behave like a block or in
 ### Building Representation of DOM
 As mentioned in the scripts section, the background script is essentially the main script where all the logic behind the application lives. However, the background script does not run in the context of the web page. This poses a problem. How is the background script going to parse through the DOM to find text to match the regex against? 
 
-The solution is to build a model of the DOM in the content script, and send it to the background script through the Message API. The purpose of the model object is to build a list of text groups that a regex can be matched against, but also include some identifiers to the actual nodes in the DOM that will be used when highlighting.  Thus, the content script's only tasks are to group text nodes, inject UUIDs into the DOM that point to those nodes, format the text in the text nodes according to the whitespace rules (see below), and then send the information back to the background script.
+The solution is to build a representation of the DOM in the content script, and send it to the background script through the Message API. The purpose of the document representation object is to keep a list of text groups that a regex can be matched against, but also include some identifiers to the actual nodes in the DOM that will be used when highlighting.  Thus, the content script's only tasks are to group text nodes, inject markup into the DOM with UUIDs that will be used to reference those nodes, format the text in the text nodes according to the whitespace rules (see below), and then send the information back to the background script.
 
 This is what the object will look like:
 For this HTML:
@@ -90,7 +90,7 @@ The model object will have this format:
 ```
 
 ### Building Occurrence Map
-Once the DOM model object is received from the content script, we need to try to match the regular expression against it. The DOM model object is still a bit raw, meaning it still requires further processing until this is possible. Our goal is to create an object that represents all occurrences of the regex in the DOM.
+Once the document representation object is received from the content script, we need to try to match the regular expression against it. The document representation object is still a bit raw, meaning it still requires further processing until this is possible. Our goal is to create an object that represents all occurrences of the regex in the DOM.
 
 To do this, we will create a new object, called an occurrence map, that will have all the information needed by the highlighter. Using the DOM model object, in each text group, all text nodes are combined into a single string, and the regex is matched against it. If the match returns true, an entry in the occurrence map is created. If a regex matches multiple times in the string, the `count` field is used to represent how many occurrences of the regex. The entry also has a list of all the UUIDs in that text group.
 
@@ -135,22 +135,20 @@ Suppose we have the following:
 </div>
 ```
 
-To highlight `some text that`, we need to wrap the next nodes (or portions of text nodes) with our markup. So the above example with `some text that` highlighted will appear as follows:
+To highlight `some text that`, we need to wrap the next nodes (or portions of text nodes) with our markup. So the above example with `some text that` highlighted might appear as follows:
 
 ```
 <div>
-     <span style="highlight">some text</span>
-     <span style="blah"><span style="highlight">that</span> has style</span>
+     <span style="all: unset; background-color: #ff9813;" class="find-ext-occr0 find-ext-all-highlight">some text</span>
+     <span style="blah"><span style="all: unset; background-color: #ff9813;" class="find-ext-occr0 find-ext-all-highlight">that</span> has style</span>
 </div>
 ```
 
 When highlighting matches of a regular expression, we will need to do the following:
-- Create two static identifiers. One will be for yellow highlights, one will be for orange highlights.
-- Inject CSS into the web page, with two class styles. One style for the yellow highlight class, and the other for the orange highlight class.
 - Build a set of objects that will be used to match the regex against text spread over multiple nodes using text group UUIDs. This constitutes the `occurrenceMap` and any other data needed such as the regex literal or highlight options.
 - Following the rules of whitespaces (see below), attempt to match the regex to the text nodes.
-- For every match, wrap the matched text in a `<span>` element. Assign to the class attribute the static identifier for yellow highlights, and also an occurrence identifier. This identifier will have the format `find-ext-occr#`. This will be used to easily find occurrences later on.
-- To highlight a specific occurrence in a darker color, use the identifier class to find the current index and remove the orange highlight class. Then find the new index and add the orange highlight class.
+- For every match, wrap the matched text in a `<span>` element. Ensure the wrapper element has no style by using the `all: unset` css attribute.
+- For all wrapper elements, add a class `find-ext-all-highlight`. This class is used to query for the wrapper elements in the future. Also add a class `find-ext-occr#`, which is used for highlight seeking.
 
 ## Rules
 ### Text Boundary Rules
