@@ -4,12 +4,12 @@ A good understanding of Git is an incredibly valuable tool for anyone working am
 Git is a version control system that allows multiple developers to contribute to a project simultaneously on a project. It is a command-line application with a set of commands to manipulate commits and branches (explained below). This tutorial will help you get started, and in no time you will be a Git Ninja!
 
 ## Contents:
-- [How Git Works](https://github.com/SWE-4103-Group-3/Project/wiki/Git-Crash-Course/how-git-works)
-- [Installing Git on your Machine](https://github.com/SWE-4103-Group-3/Project/wiki/Git-Crash-Course/installing-git-on-your-machine)
-- [Git Setup (Login)](https://github.com/SWE-4103-Group-3/Project/wiki/Git-Crash-Course/git-setup-login)
-- [Cloning the Repository](https://github.com/SWE-4103-Group-3/Project/wiki/Git-Crash-Course/cloning-the-repository)
-- [Useful Git Commands](https://github.com/SWE-4103-Group-3/Project/wiki/Git-Crash-Course/useful-git-commands)
-- [Git Faux Pas](https://github.com/SWE-4103-Group-3/Project/wiki/Git-Crash-Course/git-faux-pas)
+- [How Git Works](https://github.com/brandon1024/find/wiki/Git-Crash-Course#how-git-works)
+- [Installing Git on your Machine](https://github.com/brandon1024/find/wiki/Git-Crash-Course#installing-git-on-your-machine)
+- [Git Setup (Login)](https://github.com/brandon1024/find/wiki/Git-Crash-Course#git-setup-login)
+- [Cloning the Repository](https://github.com/brandon1024/find/wiki/Git-Crash-Course#cloning-the-repository)
+- [Useful Git Commands](https://github.com/brandon1024/find/wiki/Git-Crash-Course#useful-git-commands)
+- [Git Faux Pas](https://github.com/brandon1024/find/wiki/Git-Crash-Course#git-faux-pas)
 
 ## How Git Works
 ### Branching and Commits
@@ -57,7 +57,7 @@ $ git config --global user.email johndoe@example.com
 ## Cloning the Repository
 If you have already set up your development environment through IntelliJ using the `Checkout From Version Control` option, then you can skip this section. Otherwise, you will need to clone the repository to your local machine. Fortunately, this is a very easy process.
 
-Open the terminal (or Git Bash if using Windows) and navigate to the folder `~/IdeaProjects/`. Now, run the following command: `git clone https://github.com/SWE-4103-Group-3/Project.git`.
+Open the terminal (or Git Bash if using Windows) and navigate to the folder `~/IdeaProjects/`. Now, run the following command: `git@github.com:brandon1024/find.git`.
 
 This should create a new child directory `Project`. Now navigate to the project folder. From here, you are able to run your git commands.
 
@@ -101,7 +101,7 @@ If the clone didn't work, try using the `Checkout From Version Control` option i
 
 #### git rebase
 > <img src="https://i.stack.imgur.com/5yRg3.png" align="right" width="256" />
-> Say you are working on a feature branch `SWE-feature` off of `develop`. You are modifying a method called `bobsYourUncle()`. You change a line in the method and make a commit (without pushing), but another person working on another branch changes that same line first and his changes are eventually merged into develop. When you try to push, you will be stopped because there are merge conflicts. To resolve these conflicts, you will need to perform a rebase.
+> Say you are working on a feature branch `feature` off of `develop`. You are modifying a method called `bobsYourUncle()`. You change a line in the method and make a commit (without pushing), but another person working on another branch changes that same line first and his changes are eventually merged into develop. When you try to push, you will be stopped because there are merge conflicts. To resolve these conflicts, you will need to perform a rebase.
 > If you are in this situation, I suggest reading tutorials on how to resolve merge conflicts, or get help from someone with experience.
 
 #### git stash
