@@ -25,11 +25,11 @@ For an exhaustive list of all metacharacters supported by the find+ extension, r
 ## Q: How can I install the extension in Chrome?
 The **{find+}** Chrome extension has recently transitioned to public beta and has become available in the [Chrome Web Store](https://chrome.google.com/webstore/category/extensions). You can install the extension [here](https://chrome.google.com/webstore/detail/find%2B/fddffkdncgkkdjobemgbpojjeffmmofb).
 
-Ready for extension development? You can also install the extension by using Developer Mode under the Chrome extension settings. These steps will help you get started.
+Interested in contributing to **{find+}**? See [CONTRIBUTING](CONTRIBUTING.md).
 
-Before you begin, ensure that you install the extension from the `master` branch. All other branches are under active development, which may not be stable.
+Ready for extension development? These steps will help you get started.
 
-First, you will need to clone the repository to your local machine. You can do this by clicking the green `Clone or Download` button in GitHub. If you are comfortable using git, you can copy the HTTPS clone link to your clipboard and clone the repository to a location on your local machine by running the following command in the terminal:
+Before you begin, you will need to fork your own copy of the find+ repository and clone the repository to your local machine. You can do this by clicking the green `Clone or Download` button in GitHub. Copy the SSH clone link to your clipboard and clone the repository to a location on your local machine by running the following command in the terminal:
 
 ```
 cd <directory you want to clone to>
@@ -37,9 +37,21 @@ git clone <clone link from clipboard>
 ```
 <sup>Note: If you are using a Windows machine, you may need to install git [here](https://git-for-windows.github.io/).</sup>
 
-Otherwise, you can click `Download ZIP` and extract the source files to a location on your computer. Ensure you are viewing the `master` branch.
+New features and improvements should be based off the `master` branch. All other branches are under active development, which may not be stable.
 
-To install the extension in Chrome, navigate to the Settings page in Chrome and click `Extensions` on the left. Enabling Developer Mode will show a button to `Load Unpacked Extension`, which you can use to navigate to the parent folder of the extension.
+To install the extension in Chrome to test your changes, navigate to `chrome://extensions`. Enabling Developer Mode will show a button to `Load Unpacked`, which you can use to navigate to the parent folder of the extension.
+
+Before testing your changes in Firefox, you will first need to delete the Chrome manifest file `manifest.json`, and rename the firefox manifest file from `manifest_firefox.json` to `manifest.json`. Then, to install the extension in Firefox to test your changes, navigate to `about:debugging#addons`. Click `Load Temporary Add-on...` and select the `manifest.json` file.
+
+You can also use the build tool to package the extension for you. To package the extension:
+```
+./build.sh -m <path to manifest> -v <new version number> -o <build location>
+```
+
+Example:
+```
+./build.sh -m manifest.json -v 1.4.4 -o .build
+```
 
 ## Q: How can I install the extension in Firefox?
 This extension is now compatible with Mozilla Firefox. You can install the extension [here](https://addons.mozilla.org/en-US/firefox/addon/brandon1024-find/).
