@@ -2,44 +2,14 @@
 The following document is a complete overview of the find+ internal API.
 
 ## Contents
-- [Scripts](https://github.com/brandon1024/find/wiki/API-Specification#scripts)
-- [Actions](https://github.com/brandon1024/find/wiki/API-Specification#actions)
-- [Models](https://github.com/brandon1024/find/wiki/API-Specification#models)
+- [Architecture](https://github.com/brandon1024/find/wiki/API-Specification#architecture)
+- [Models](https://github.com/brandon1024/find/wiki/API-Specification#document-representation-and-occurrence-map)
 - [Rules](https://github.com/brandon1024/find/wiki/API-Specification#rules)
 
-## Scripts
-```
-popup.js <--> backend.js <-o-> content.js
-                           |
-                           o--> highlighter.js
-```
+## Architecture
 
-**popup.js**: This is essentially the `controller` of our extension. It acts as the single body that deals with handling button click events, input change events, displaying the index in the popup, etc. No business logic should exist here. It exists only to pass and receive data from the background script.
 
-**backend.js**: This is the background script of our extension. It handles all the communication between the `popup.js` and `content.js`. The background script is responsible for receiving user input cues from the popup script, and dispatching various actions. A significant job performed by the background script is to search the DOM model object for occurrences of the specified regular expression to build an occurrence map (used by the highlighter).
-
-**content.js**: This is the content script that runs in the context of the web page (and not the extension). It is used to construct a model of the webpage's document object model, to be used by the background script for searching, and then by the highlighter for highlighting.
-
-**highlighter.js**: The purpose of the highlighter is to highlight specific occurrences of the regular expression in the web page.
-
-## Actions
-##### An _action_ is some event--a type of interaction with the user. The following is a list of all actions.
-| <sup>Sender</sup> | <sup>Recipient</sup> | <sup>Action Keyword</sup> | <sup>Payload</sup> | <sup>Description</sup> |
-| :--- | :--- | :--- | :--- | :--- |
-| <sup>popup.js</sup> | <sup>backend.js</sup> | <sup>update</sup> | <sup>{action: 'update', regex: 'regular expression'}</sup> | <sup>The update action issues a notice to the background script that the regular expression has been updated by the user. This occurs on any keystroke in the search field.</sup> |
-| <sup>popup.js</sup> | <sup>backend.js</sup> | <sup>next</sup> | <sup>{action: 'next'}</sup> | <sup>The next action notifies the background script to seek the focused occurrence highlight forward.</sup> |
-| <sup>popup.js</sup> | <sup>backend.js</sup> | <sup>previous</sup> | <sup>{action: 'previous'}</sup> | <sup>The next action notifies the background script to seek the focused occurrence highlight backward.</sup> |
-| <sup>backend.js</sup> | <sup>popup.js</sup> | <sup>index_update</sup> | <sup>{action: 'index_update', index: viewableIndex, total: regexOccurrenceMap.length}</sup> | <sup>The index_update action notifies the extension popup script that the highlighter focus was changed. This is used by the popup script to update the extension occurrence index.</sup> |
-| <sup>backend.js</sup> | <sup>popup.js</sup> | <sup>empty_regex</sup> | <sup>{action: 'empty_regex'}</sup> | <sup>The empty_regex action notifies the extension popup script that an empty string was received as regex. This is used to reset the UI elements in the extension popup.</sup> |
-| <sup>backend.js | <sup>popup.js</sup> | <sup>invalid_regex</sup> | <sup>{action: "invalid_regex", error: e.message}</sup> | <sup>Similar to the empty_regex action, this action notifies the extension popup script that the regular expression entered by the user was invalid and threw an error. This is used to reset the UI elements in the extension popup.</sup> |
-| <sup>backend.js | <sup>content.js</sup> | <sup>init</sup> | <sup>{action: 'init'}</sup> | <sup>The init action notifies the content script to construct a DOM model object and send back to the background script.</sup> |
-| <sup>backend.js | <sup>content.js</sup> | <sup>update</sup> | <sup>{action: 'update'}</sup> | <sup>The update action has no effect on the content script. A simple success: true flag is returned to the background script.</sup> |
-| <sup>backend.js</sup> | <sup>content.js</sup> | <sup>restore</sup> | <sup>{action: 'restore', uuids: uuids}</sup>                                                              | <sup>The restore action is used to remove injected markup from the webpage to restore it to its previous state. The uuid field is an array of uuids pointing to elements created with the DOM model object.</sup> |
-| <sup>backend.js</sup> | <sup>highlighter.js</sup> | <sup>highlight_update</sup>   | <sup>{action: 'highlight_update', occurrenceMap: regexOccurrenceMap, index: index, regex: regex}</sup>    | <sup>The highlight_update action is used to notify the highlighter script that the regular expression has been changed by the user. All highlights are removed from the page, and the  new highlights are created.</sup> |
-| <sup>backend.js</sup> | <sup>highlighter.js</sup> | <sup>highlight_seek</sup> | <sup>{action: 'highlight_seek', occurrenceMap: regexOccurrenceMap, index: index, regex: regex}</sup> | <sup>The highlight_seek action is used to move the highlight focus to a given occurrence in the page.</sup> |
-| <sup>backend.js</sup> | <sup>highlighter.js</sup> | <sup>highlight_restore</sup> | <sup>{action: 'highlight_restore'}</sup> | <sup>The highlight_restore action is used to remove all highlighting markup from the page.</sup> |
-
-## Models
+## Document Representation and Occurrence Map
 Implementing a robust solution to highlighting occurrences of a regex in a page is not a simple task. Web pages have vastly varying DOMs, and thus have vastly varying content structures. There are several factors that come into play when dealing with text on a page. How are text boundaries defined? How are whitespaces handled? How is text grouped together? How do we highlight text that is split over multiple elements?
 
 There are no simple answers to these questions. Parsing the DOM into something useful will require a rather complex set of algorithms.
@@ -77,16 +47,13 @@ text node inline element1text node
 subgroup
 ```
 
-The following is a list of all inline elements. Block elements are all elements that do not appear in this list:
+The following is a list of some inline elements. Block elements are all elements that do not appear in this list:
 
-|  |  |  |  |  |  |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| a | b | big | i | small | tt |
-| abbr | acronym | cite | code | dfn | em |
-| kbd | strong | samp | time | var | bdo |
-| br | img | map | object | q | script |
-| span | sub | sup | button | input | label |
-| select | textarea |  |  |  |  |
+```
+a, b, big, i, small, tt, abbr, acronym, cite, code, dfn, em, kbd, strong, samp, time, var, bdo, br, img, map, object, q, script, span, sub, sup, button, input, label, select, textarea
+```
+
+Elements may also use style that causes the element to behave like a block or inline element. Because of this, it is also important to examine the element style attributes as well.
 
 ### Building Representation of DOM
 As mentioned in the scripts section, the background script is essentially the main script where all the logic behind the application lives. However, the background script does not run in the context of the web page. This poses a problem. How is the background script going to parse through the DOM to find text to match the regex against? 
@@ -134,6 +101,27 @@ Using our previous example and the model object constructed from it, and assumin
   2: { text: "some text in a table!", uuids: ["..."], count: 1},
   3: { text: "some more text in a table!", uuids: ["..."], count: 1},
   occurrenceIndexMap: { 0: { groupIndex: 0, subIndex: 0 }, 1: { groupIndex: 1, subIndex: 0 }, 2: { groupIndex: 2, subIndex: 0 }, 3: { groupIndex: 3, subIndex: 0 }, }, length: 4, groups: 4 }
+```
+
+In general, the occurrence map will have the following format:
+```
+The occurrence map will have the following format:
+{
+     occurrenceIndexMap: {
+          1: {
+               groupIndex: _index to the parent group of this occurrence_,
+               subIndex: _the occurrence subindex of the parent group_,
+               occurrence: _the matched text_
+          }, ...
+     },
+     length: _number of occurrences of the regex_,
+     groups: _number of occurrence groups_,
+     1: {
+          uuids: [...],
+          count: _number of matches in this group_,
+          preformated: _whether or not the text node in the DOM is preformatted_
+     }, ...
+}
 ```
 
 So, text nodes in a text group are collapsed into a single string. The UUIDs associated to those text nodes are put into an array. The regex is matched against it, and the match count is kept. Every matched text group has an entry in the occurrence map. The `occurrenceMapIndex` field maps the global occurrence indices to individual groups (useful when there are multiple matches in a single text group). There should be as many entries in `occurrenceIndexMap` as the number that appears in the popup as the total number of occurrences. The `length` field is the total number of occurrences. The `groups` field is the number of text groups matched (useful when iterating over the occurrence groups).
