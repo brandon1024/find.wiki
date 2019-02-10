@@ -25,9 +25,9 @@ For an exhaustive list of all metacharacters supported by the find+ extension, r
 ## Q: How can I install the extension?
 The **{find+}** extension is available through the Chrome Web Store and through the Firefox Add-ons Store.
 
-<img src="https://raw.githubusercontent.com/brandon1024/find/readme-update/.github/chrome-icon.png" width="16"/> Download the extension here: [find+ | Regex Find-in-Page Tool](https://chrome.google.com/webstore/detail/find%2B/fddffkdncgkkdjobemgbpojjeffmmofb).
+<img src="https://raw.githubusercontent.com/brandon1024/find/.github/chrome-icon.png" width="16"/> Download the extension here: [find+ | Regex Find-in-Page Tool](https://chrome.google.com/webstore/detail/find%2B/fddffkdncgkkdjobemgbpojjeffmmofb).
 
-<img src="https://raw.githubusercontent.com/brandon1024/find/readme-update/.github/firefox-icon.png" width="16"/> Download the extension here: [{find+} – Get this Extension for 🦊 Firefox](https://addons.mozilla.org/en-US/firefox/addon/brandon1024-find/).
+<img src="https://raw.githubusercontent.com/brandon1024/find/.github/firefox-icon.png" width="16"/> Download the extension here: [{find+} – Get this Extension for 🦊 Firefox](https://addons.mozilla.org/en-US/firefox/addon/brandon1024-find/).
 
 <sup>Note: Although the extension is supported in Firefox, the extension was originally designed for Chrome. As such, the user interface in Firefox is not as polished and refined. For the best user experience, use this extension in Chrome.</sup>
 
