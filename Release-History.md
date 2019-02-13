@@ -1,4 +1,5 @@
 ## Release History:
+- [2.0.0](https://github.com/brandon1024/find/wiki/Release-History#release-version-200-public)
 - [1.4.4-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-144-beta-public)
 - [1.4.3-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-143-beta-public)
 - [1.4.2-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-142-beta-public)
@@ -11,6 +12,41 @@
 - [1.2.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-121-beta-public)
 - [1.2.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-120-beta-public)
 - [1.1.0-pre-alpha](https://github.com/brandon1024/find/wiki/Release-History#release-version-110-pre-alpha)
+
+## Release Version 2.0.0 (public):
+### Overview
+This is a milestone release. It marks the first non-beta public release, and addresses several issues around code quality, simplicity and ease of use. For the most part, this release is a complete rewrite of the existing code.
+
+### Release Information:
+Release: Release Version 2.0.0
+Code Name: Diophantine
+Release Date: 02/13/2019
+Contributors: Brandon Richardson (Brandon1024)
+
+### Issues Addressed:
+#### Bug:
+- #243 Fix Inconsistent Options on First Install
+- #251 Selected Text Auto Search Fix
+
+#### Improvement:
+- #223 Created Build Script
+- #225 Version 2.0.0 Extension Page Refactor
+- #227 Update README
+- #231 Internationalized Browser Action Popup
+- #236 Added Badges to README
+- #237 Extension Background Script Refactor
+- #238 Added Readme Badge for Firefox Users Count
+- #246 Freshen README.md
+- #247 Freshen Readme
+- #253 Minor Fixes to Readme
+
+#### Feature:
+- #229 Copy Occurrence to Clipboard Feature
+- #232 Highlight Color Feature
+- #239 History Pane
+- #245 Add Option for Persistent Storage Incognito
+- #248 Persist Query State on Extension Close
+- #249 Iframe Warning Icon
 
 ## Release Version 1.4.4-beta (public):
 ### Overview
