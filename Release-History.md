@@ -1,4 +1,5 @@
 ## Release History:
+- [2.0.1](https://github.com/brandon1024/find/wiki/Release-History#release-version-200-public)
 - [2.0.0](https://github.com/brandon1024/find/wiki/Release-History#release-version-200-public)
 - [1.4.4-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-144-beta-public)
 - [1.4.3-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-143-beta-public)
@@ -12,6 +13,20 @@
 - [1.2.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-121-beta-public)
 - [1.2.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-120-beta-public)
 - [1.1.0-pre-alpha](https://github.com/brandon1024/find/wiki/Release-History#release-version-110-pre-alpha)
+
+## Release Version 2.0.1 (public):
+### Overview
+This is patch release. It addresses an issue that caused the extension to fail to load properly in Firefox.
+
+### Release Information:
+Release: Release Version 2.0.1
+Code Name: Diophantine
+Release Date: 02/14/2019
+Contributors: Brandon Richardson (Brandon1024)
+
+### Issues Addressed:
+#### Bug:
+- #256 Firefox Bug Fix
 
 ## Release Version 2.0.0 (public):
 ### Overview
