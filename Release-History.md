@@ -1,5 +1,6 @@
 ## Release History:
-- [2.0.1](https://github.com/brandon1024/find/wiki/Release-History#release-version-200-public)
+- [2.0.2](https://github.com/brandon1024/find/wiki/Release-History#release-version-202-public)
+- [2.0.1](https://github.com/brandon1024/find/wiki/Release-History#release-version-201-public)
 - [2.0.0](https://github.com/brandon1024/find/wiki/Release-History#release-version-200-public)
 - [1.4.4-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-144-beta-public)
 - [1.4.3-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-143-beta-public)
@@ -13,6 +14,22 @@
 - [1.2.1-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-121-beta-public)
 - [1.2.0-beta](https://github.com/brandon1024/find/wiki/Release-History#release-version-120-beta-public)
 - [1.1.0-pre-alpha](https://github.com/brandon1024/find/wiki/Release-History#release-version-110-pre-alpha)
+
+## Release Version 2.0.2 (public):
+### Overview
+This is patch release. It addresses a few issues that were brought up in the community.
+
+### Release Information:
+Release: Release Version 2.0.2
+Code Name: Diophantine
+Release Date: 04/07/2019
+Contributors: Brandon Richardson (Brandon1024)
+
+### Issues Addressed:
+#### Bug:
+- #264 Allow Options Through Omnibox
+- #265 Improvements to HTML Character Entity Encoder/Decoder
+- #266 Focus Search Field on Popup Start
 
 ## Release Version 2.0.1 (public):
 ### Overview
